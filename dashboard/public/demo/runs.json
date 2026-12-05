@@ -1,0 +1,24 @@
+[
+  {
+    "id": "a22c5109672e",
+    "target": "vulnshop",
+    "base_url": "http://127.0.0.1:54673",
+    "status": "finished",
+    "started_at": "2026-12-05T17:10:17.907482+00:00",
+    "finished_at": "2026-12-05T17:10:36.761138+00:00",
+    "operations_discovered": 24,
+    "operations_tested": 12,
+    "requests_sent": 144,
+    "duration_s": 18.85,
+    "vulnerable": 20,
+    "denied": 24,
+    "inconclusive": 4,
+    "errors": 0,
+    "findings_by_severity": {
+      "high": 15,
+      "medium": 2,
+      "critical": 3
+    },
+    "summary": "20 confirmed broken-access findings (3 critical, 15 high, 2 medium) on vulnshop. 12 operations cross-tested, 1 skipped as public, 24 denied, 4 left inconclusive. 144 requests in 18.9s."
+  }
+]

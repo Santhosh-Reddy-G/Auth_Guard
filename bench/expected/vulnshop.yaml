@@ -1,0 +1,45 @@
+target: vulnshop
+description: Bundled local practice API with planted BOLA/IDOR and safe/soft-deny controls.
+expected_findings:
+  - method: GET
+    path_template: /api/orders/{object_id}
+    severity: high
+    kind: bola
+  - method: GET
+    path_template: /api/invoices/{object_id}
+    severity: high
+    kind: bola
+  - method: GET
+    path_template: /api/messages/{object_id}
+    severity: high
+    kind: bola
+  - method: GET
+    path_template: /api/receipts/{object_id}
+    severity: high
+    kind: bola
+  - method: GET
+    path_template: /api/files/{object_id}
+    severity: high
+    kind: bola
+  - method: GET
+    path_template: /api/users/{user_id}
+    severity: medium
+    kind: unauthenticated_read
+  - method: GET
+    path_template: /api/profiles/{username}
+    severity: high
+    kind: bola
+  - method: GET
+    path_template: /api/admin/export/{user_id}
+    severity: critical
+    kind: admin_function_bola
+  - method: PATCH
+    path_template: /api/orders/{object_id}
+    severity: critical
+    kind: state_changing_bola
+    requires_state_changing: true
+non_bugs:
+  - /api/documents/{object_id}
+  - /api/tickets/{object_id}
+  - /api/notifications
+  - /api/countries/{code}

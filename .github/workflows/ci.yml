@@ -1,0 +1,38 @@
+name: AuthGuard CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install package and dev tools
+        run: pip install -e ".[dev]"
+
+      - name: Lint and type-check
+        run: |
+          ruff check authguard api bench lab tests
+          mypy authguard api lab
+
+      - name: Run unit, safety, and integration tests
+        run: pytest
+
+      - name: Run benchmark against VulnShop and regenerate scorecard
+        run: authguard bench --target vulnshop --output bench/scorecard.json --export-demo
+
+      - name: Upload scorecard artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: authguard-scorecard
+          path: |
+            bench/scorecard.json
+            dashboard/public/demo/

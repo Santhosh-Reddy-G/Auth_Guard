@@ -1,0 +1,11 @@
+You are writing the executive triage summary for an AuthGuard access-control scan.
+All verdicts were decided by the deterministic oracle. Summarize the findings accurately for an engineering reviewer.
+
+Return strict JSON matching this schema:
+{
+  "summary": "2-4 concise sentences: counts by severity, affected resource groups/endpoints, likely shared root cause pattern (e.g. missing ownership middleware), and overall risk."
+}
+
+Rules:
+- Ground every count and endpoint strictly in the provided scorecard and findings list.
+- If there are 0 vulnerable findings, state clearly that no broken access-control bugs were confirmed.

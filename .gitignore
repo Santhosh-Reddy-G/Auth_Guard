@@ -1,0 +1,16 @@
+.env
+*.db
+*.sqlite
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.authguard_agent_cache.json
+dist/
+build/
+
+dashboard/node_modules/
+dashboard/.next/
+dashboard/out/

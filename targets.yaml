@@ -1,0 +1,92 @@
+# Hosts AuthGuard is allowed to contact. A target not listed here is refused
+# before any request is sent. There is no override flag.
+#
+# base_url may use ${ENV_VAR}. Secrets never belong in this file; passwords
+# are referenced from the environment and substituted at load time.
+
+defaults:
+  rate_limit_rps: 5
+  request_budget: 400
+  sample_size: 2
+  request_timeout_s: 10
+
+targets:
+  - name: vulnshop
+    base_url: ${VULNSHOP_BASE:-http://127.0.0.1:8090}
+    owned: true
+    rate_limit_rps: 8
+    request_budget: 500
+    allow_state_changing: true
+    spec_url: ${VULNSHOP_BASE:-http://127.0.0.1:8090}/openapi.json
+    probe_path: /api/me
+    identity_field: username
+    personas:
+      - id: alice
+        label: Alice
+        role: user
+        username: alice
+        login:
+          type: bearer
+          method: POST
+          path: /api/login
+          json:
+            username: alice
+            password: ${ALICE_PASSWORD}
+          token_path: token
+      - id: bob
+        label: Bob
+        role: user
+        username: bob
+        login:
+          type: bearer
+          method: POST
+          path: /api/login
+          json:
+            username: bob
+            password: ${BOB_PASSWORD}
+          token_path: token
+
+  # OWASP lab targets. Start them with: docker compose --profile owasp up
+  # Uncomment a block only when that app is running on your machine.
+  #
+  # - name: vampi
+  #   base_url: http://127.0.0.1:5000
+  #   owned: true
+  #   rate_limit_rps: 5
+  #   request_budget: 400
+  #   allow_state_changing: true
+  #   spec_url: http://127.0.0.1:5000/openapi.json
+  #   probe_path: /me
+  #   identity_field: username
+  #   personas:
+  #     - id: alice
+  #       label: Alice
+  #       role: user
+  #       username: alice
+  #       login:
+  #         type: bearer
+  #         method: POST
+  #         path: /users/v1/login
+  #         json:
+  #           username: alice
+  #           password: ${ALICE_PASSWORD}
+  #         token_path: token
+  #     - id: bob
+  #       label: Bob
+  #       role: user
+  #       username: bob
+  #       login:
+  #         type: bearer
+  #         method: POST
+  #         path: /users/v1/login
+  #         json:
+  #           username: bob
+  #           password: ${BOB_PASSWORD}
+  #         token_path: token
+  #
+  # Pre-supplied token escape hatch (OAuth, MFA, bot protection):
+  # login:
+  #   type: token
+  #   token: ${ALICE_TOKEN}
+  #   header: Authorization
+  #   prefix: "Bearer "

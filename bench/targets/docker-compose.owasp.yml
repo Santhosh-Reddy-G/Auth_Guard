@@ -1,0 +1,18 @@
+# Pinned OWASP benchmark lab targets (offline local Docker).
+# Usage: docker compose -f docker-compose.yml -f bench/targets/docker-compose.owasp.yml --profile owasp up
+
+services:
+  vampi:
+    image: erev0s/vampi:1.1.0
+    ports:
+      - "127.0.0.1:5000:5000"
+    environment:
+      - vulnerable=1
+      - tokentime=3600
+    profiles: ["owasp"]
+
+  juiceshop:
+    image: bkimminich/juice-shop:v17.1.1
+    ports:
+      - "127.0.0.1:3001:3000"
+    profiles: ["owasp"]

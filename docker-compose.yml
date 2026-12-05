@@ -1,0 +1,42 @@
+services:
+  vulnshop:
+    build: .
+    command: uvicorn lab.vulnshop.app:app --host 0.0.0.0 --port 8090
+    ports:
+      - "127.0.0.1:8090:8090"
+    environment:
+      - ALICE_PASSWORD=${ALICE_PASSWORD:-alice-pass}
+      - BOB_PASSWORD=${BOB_PASSWORD:-bob-pass}
+
+  api:
+    build: .
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      - vulnshop
+    environment:
+      - VULNSHOP_BASE=http://vulnshop:8090
+      - ALICE_PASSWORD=${ALICE_PASSWORD:-alice-pass}
+      - BOB_PASSWORD=${BOB_PASSWORD:-bob-pass}
+      - DASHBOARD_PASSWORD=${DASHBOARD_PASSWORD:-changeme}
+      - DASHBOARD_SECRET=${DASHBOARD_SECRET:-dev-authguard-dashboard-secret}
+      - AUTHGUARD_DB=/data/authguard.db
+    volumes:
+      - authguard_data:/data
+
+  dashboard:
+    image: node:20-alpine
+    working_dir: /app
+    command: sh -c "npm install && npm run dev"
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - api
+    environment:
+      - NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
+    volumes:
+      - ./dashboard:/app
+
+volumes:
+  authguard_data:

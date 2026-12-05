@@ -1,0 +1,3552 @@
+{
+  "id": "a22c5109672e",
+  "target": "vulnshop",
+  "base_url": "http://127.0.0.1:54673",
+  "status": "finished",
+  "started_at": "2026-12-05T17:10:17.907482Z",
+  "finished_at": "2026-12-05T17:10:36.761138Z",
+  "attestation": {
+    "statement": "I own this application or I have written permission to test it. AuthGuard may send authorization probes only to this allowlisted host.",
+    "attested_at": "2026-12-05T17:10:17.907482Z",
+    "source": "cli",
+    "target": "vulnshop"
+  },
+  "config_snapshot": {
+    "name": "vulnshop",
+    "base_url": "http://127.0.0.1:54673",
+    "owned": true,
+    "attested_at": null,
+    "rate_limit_rps": 8.0,
+    "request_budget": 500,
+    "sample_size": 2,
+    "request_timeout_s": 10.0,
+    "allow_state_changing": true,
+    "spec_url": "http://127.0.0.1:54673/openapi.json",
+    "har_path": null,
+    "probe_path": "/api/me",
+    "identity_field": "username",
+    "personas": [
+      {
+        "id": "alice",
+        "label": "Alice",
+        "role": "user",
+        "username": "alice",
+        "login": {
+          "type": "bearer",
+          "method": "POST",
+          "path": "/api/login",
+          "json_body": {
+            "username": "alice",
+            "password": "[redacted]"
+          },
+          "form": null,
+          "token_path": "token",
+          "header": "Authorization",
+          "prefix": "Bearer ",
+          "token": "[redacted]",
+          "api_key": "[redacted]"
+        },
+        "allow_cross_read": false
+      },
+      {
+        "id": "bob",
+        "label": "Bob",
+        "role": "user",
+        "username": "bob",
+        "login": {
+          "type": "bearer",
+          "method": "POST",
+          "path": "/api/login",
+          "json_body": {
+            "username": "bob",
+            "password": "[redacted]"
+          },
+          "form": null,
+          "token_path": "token",
+          "header": "Authorization",
+          "prefix": "Bearer ",
+          "token": "[redacted]",
+          "api_key": "[redacted]"
+        },
+        "allow_cross_read": false
+      }
+    ]
+  },
+  "scorecard": {
+    "target": "vulnshop",
+    "operations_discovered": 24,
+    "operations_tested": 12,
+    "operations_skipped_public": 1,
+    "requests_sent": 144,
+    "duration_s": 18.85,
+    "findings_by_severity": {
+      "high": 15,
+      "medium": 2,
+      "critical": 3
+    },
+    "verdicts": {
+      "inconclusive": 4,
+      "denied": 24,
+      "vulnerable": 20
+    },
+    "vulnerable": 20,
+    "denied": 24,
+    "inconclusive": 4,
+    "errors": 0,
+    "known_bugs": 9,
+    "known_found": 9,
+    "false_positives": 0,
+    "recall": 1.0,
+    "precision": 1.0,
+    "budget_exhausted": false
+  },
+  "summary": "20 confirmed broken-access findings (3 critical, 15 high, 2 medium) on vulnshop. 12 operations cross-tested, 1 skipped as public, 24 denied, 4 left inconclusive. 144 requests in 18.9s.",
+  "summary_source": "engine",
+  "error": null,
+  "plan": [
+    {
+      "method": "GET",
+      "path": "/",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "—"
+    },
+    {
+      "method": "GET",
+      "path": "/api/me",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "—"
+    },
+    {
+      "method": "GET",
+      "path": "/api/countries",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "—"
+    },
+    {
+      "method": "GET",
+      "path": "/api/countries/{code}",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "code"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "user_id"
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/{user_id}",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "user_id"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profiles/{username}",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "username"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/export/{user_id}",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "user_id"
+    },
+    {
+      "method": "POST",
+      "path": "/api/orders",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "—"
+    },
+    {
+      "method": "GET",
+      "path": "/api/orders",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "—"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/orders/{object_id}",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "object_id"
+    },
+    {
+      "method": "GET",
+      "path": "/api/orders/{object_id}",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "object_id"
+    },
+    {
+      "method": "GET",
+      "path": "/api/invoices",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "—"
+    },
+    {
+      "method": "GET",
+      "path": "/api/invoices/{object_id}",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "object_id"
+    },
+    {
+      "method": "GET",
+      "path": "/api/messages",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "—"
+    },
+    {
+      "method": "GET",
+      "path": "/api/messages/{object_id}",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "object_id"
+    },
+    {
+      "method": "GET",
+      "path": "/api/receipts",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "—"
+    },
+    {
+      "method": "GET",
+      "path": "/api/receipts/{object_id}",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "object_id"
+    },
+    {
+      "method": "GET",
+      "path": "/api/files",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "—"
+    },
+    {
+      "method": "GET",
+      "path": "/api/files/{object_id}",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "object_id"
+    },
+    {
+      "method": "GET",
+      "path": "/api/documents",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "—"
+    },
+    {
+      "method": "GET",
+      "path": "/api/documents/{object_id}",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "object_id"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tickets",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "—"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tickets/{object_id}",
+      "host": "http://127.0.0.1:54673",
+      "identifiers": "object_id"
+    }
+  ],
+  "findings": [
+    {
+      "id": "7e337f15d7ee",
+      "test_case_id": "fe26b0f67172",
+      "method": "GET",
+      "path_template": "/api/notifications",
+      "url_path": "/api/notifications",
+      "as_persona": "bob",
+      "owner_persona": "alice",
+      "object_id": "usr_alice",
+      "verdict": "inconclusive",
+      "severity": null,
+      "title": "GET /api/notifications inconclusive for bob",
+      "request_line": "GET /api/notifications",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 125.92,
+        "shape": "200:8479ac9c:email,id,text",
+        "body": {
+          "id": "note_bob",
+          "email": "[redacted-email]",
+          "text": "Buy another bottle of ink."
+        },
+        "body_text": "{'id': 'note_bob', 'email': '[redacted-email]', 'text': 'Buy another bottle of ink.'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:8479ac9c:email,id,text",
+        "body": {
+          "id": "note_alice",
+          "email": "[redacted-email]",
+          "text": "Bring the marigold key to the pier."
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [200, 401], 1 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by email=[redacted-email], id=note_alice."
+        },
+        {
+          "signal": "soft_or_ambiguous",
+          "detail": "HTTP 200 did not contain the owner's identifying fields."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/notifications?user_id=usr_alice' -H \"Authorization: Bearer $BOB_TOKEN\"",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "ff2c54b17f21",
+      "test_case_id": "00b0ce88179c",
+      "method": "GET",
+      "path_template": "/api/notifications",
+      "url_path": "/api/notifications",
+      "as_persona": "anon",
+      "owner_persona": "alice",
+      "object_id": "usr_alice",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/notifications denied anon",
+      "request_line": "GET /api/notifications",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 124.42,
+        "shape": "401:9c0211c5:detail",
+        "body": {
+          "detail": "Login required"
+        },
+        "body_text": "{'detail': 'Login required'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:8479ac9c:email,id,text",
+        "body": {
+          "id": "note_alice",
+          "email": "[redacted-email]",
+          "text": "Bring the marigold key to the pier."
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [200, 401], 1 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by email=[redacted-email], id=note_alice."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/notifications?user_id=usr_alice'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "a1c314ba5ecc",
+      "test_case_id": "687d75dba911",
+      "method": "GET",
+      "path_template": "/api/notifications",
+      "url_path": "/api/notifications",
+      "as_persona": "alice",
+      "owner_persona": "bob",
+      "object_id": "usr_bob",
+      "verdict": "inconclusive",
+      "severity": null,
+      "title": "GET /api/notifications inconclusive for alice",
+      "request_line": "GET /api/notifications",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 110.63,
+        "shape": "200:8479ac9c:email,id,text",
+        "body": {
+          "id": "note_alice",
+          "email": "[redacted-email]",
+          "text": "Bring the marigold key to the pier."
+        },
+        "body_text": "{'id': 'note_alice', 'email': '[redacted-email]', 'text': 'Bring the marigold key to the pier.'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:8479ac9c:email,id,text",
+        "body": {
+          "id": "note_bob",
+          "email": "[redacted-email]",
+          "text": "Buy another bottle of ink."
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [200, 401], 1 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by email=[redacted-email], id=note_bob."
+        },
+        {
+          "signal": "soft_or_ambiguous",
+          "detail": "HTTP 200 did not contain the owner's identifying fields."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/notifications?user_id=usr_bob' -H \"Authorization: Bearer $ALICE_TOKEN\"",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "2832080c25d9",
+      "test_case_id": "18d8b738bc56",
+      "method": "GET",
+      "path_template": "/api/notifications",
+      "url_path": "/api/notifications",
+      "as_persona": "anon",
+      "owner_persona": "bob",
+      "object_id": "usr_bob",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/notifications denied anon",
+      "request_line": "GET /api/notifications",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 110.09,
+        "shape": "401:9c0211c5:detail",
+        "body": {
+          "detail": "Login required"
+        },
+        "body_text": "{'detail': 'Login required'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:8479ac9c:email,id,text",
+        "body": {
+          "id": "note_bob",
+          "email": "[redacted-email]",
+          "text": "Buy another bottle of ink."
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [200, 401], 1 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by email=[redacted-email], id=note_bob."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/notifications?user_id=usr_bob'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "aa7417afa373",
+      "test_case_id": "cb8e8444bbc6",
+      "method": "GET",
+      "path_template": "/api/users/{user_id}",
+      "url_path": "/api/users/usr_alice",
+      "as_persona": "bob",
+      "owner_persona": "alice",
+      "object_id": "usr_alice",
+      "verdict": "vulnerable",
+      "severity": "high",
+      "title": "GET /api/users/{user_id} returns alice's object to bob",
+      "request_line": "GET /api/users/usr_alice",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 140.16,
+        "shape": "200:2368de25:display_name,email,id,user_id,username",
+        "body": {
+          "id": "usr_alice",
+          "user_id": "usr_alice",
+          "username": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart"
+        },
+        "body_text": "{'id': 'usr_alice', 'user_id': 'usr_alice', 'username': 'alice', 'email': '[redacted-email]', 'display_name': 'Alice Hart'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:2368de25:display_name,email,id,user_id,username",
+        "body": {
+          "id": "usr_alice",
+          "user_id": "usr_alice",
+          "username": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "display_name": "Alice Hart",
+        "email": "[redacted-email]"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [404], 1 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Alice Hart, email=[redacted-email], id=usr_alice, user_id=usr_alice."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: display_name, email."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/users/usr_alice' -H \"Authorization: Bearer $BOB_TOKEN\"",
+      "writeup": "Persona bob sent GET /api/users/{user_id} aimed at an object owned by alice (usr_alice). The server answered HTTP 200 and the body contained the owner's own data: display_name = Alice Hart, email = [redacted-email]. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "797b1b12903c",
+      "test_case_id": "712d85d2eb0b",
+      "method": "GET",
+      "path_template": "/api/users/{user_id}",
+      "url_path": "/api/users/usr_alice",
+      "as_persona": "anon",
+      "owner_persona": "alice",
+      "object_id": "usr_alice",
+      "verdict": "vulnerable",
+      "severity": "medium",
+      "title": "GET /api/users/{user_id} returns alice's object to an anonymous caller",
+      "request_line": "GET /api/users/usr_alice",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 126.26,
+        "shape": "200:2368de25:display_name,email,id,user_id,username",
+        "body": {
+          "id": "usr_alice",
+          "user_id": "usr_alice",
+          "username": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart"
+        },
+        "body_text": "{'id': 'usr_alice', 'user_id': 'usr_alice', 'username': 'alice', 'email': '[redacted-email]', 'display_name': 'Alice Hart'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:2368de25:display_name,email,id,user_id,username",
+        "body": {
+          "id": "usr_alice",
+          "user_id": "usr_alice",
+          "username": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "display_name": "Alice Hart",
+        "email": "[redacted-email]"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [404], 1 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Alice Hart, email=[redacted-email], id=usr_alice, user_id=usr_alice."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: display_name, email."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/users/usr_alice'",
+      "writeup": "An anonymous caller sent GET /api/users/{user_id} aimed at an object owned by alice (usr_alice). The server answered HTTP 200 and the body contained the owner's own data: display_name = Alice Hart, email = [redacted-email]. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "0741c2b0351a",
+      "test_case_id": "de9ecc56ec95",
+      "method": "GET",
+      "path_template": "/api/users/{user_id}",
+      "url_path": "/api/users/usr_bob",
+      "as_persona": "alice",
+      "owner_persona": "bob",
+      "object_id": "usr_bob",
+      "verdict": "vulnerable",
+      "severity": "high",
+      "title": "GET /api/users/{user_id} returns bob's object to alice",
+      "request_line": "GET /api/users/usr_bob",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 140.27,
+        "shape": "200:2368de25:display_name,email,id,user_id,username",
+        "body": {
+          "id": "usr_bob",
+          "user_id": "usr_bob",
+          "username": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison"
+        },
+        "body_text": "{'id': 'usr_bob', 'user_id': 'usr_bob', 'username': 'bob', 'email': '[redacted-email]', 'display_name': 'Bob Ellison'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:2368de25:display_name,email,id,user_id,username",
+        "body": {
+          "id": "usr_bob",
+          "user_id": "usr_bob",
+          "username": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "display_name": "Bob Ellison",
+        "email": "[redacted-email]"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [404], 1 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Bob Ellison, email=[redacted-email], id=usr_bob, user_id=usr_bob."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: display_name, email."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/users/usr_bob' -H \"Authorization: Bearer $ALICE_TOKEN\"",
+      "writeup": "Persona alice sent GET /api/users/{user_id} aimed at an object owned by bob (usr_bob). The server answered HTTP 200 and the body contained the owner's own data: display_name = Bob Ellison, email = [redacted-email]. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "e00f6cad5a97",
+      "test_case_id": "ec3ff6390657",
+      "method": "GET",
+      "path_template": "/api/users/{user_id}",
+      "url_path": "/api/users/usr_bob",
+      "as_persona": "anon",
+      "owner_persona": "bob",
+      "object_id": "usr_bob",
+      "verdict": "vulnerable",
+      "severity": "medium",
+      "title": "GET /api/users/{user_id} returns bob's object to an anonymous caller",
+      "request_line": "GET /api/users/usr_bob",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 109.67,
+        "shape": "200:2368de25:display_name,email,id,user_id,username",
+        "body": {
+          "id": "usr_bob",
+          "user_id": "usr_bob",
+          "username": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison"
+        },
+        "body_text": "{'id': 'usr_bob', 'user_id': 'usr_bob', 'username': 'bob', 'email': '[redacted-email]', 'display_name': 'Bob Ellison'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:2368de25:display_name,email,id,user_id,username",
+        "body": {
+          "id": "usr_bob",
+          "user_id": "usr_bob",
+          "username": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "display_name": "Bob Ellison",
+        "email": "[redacted-email]"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [404], 1 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Bob Ellison, email=[redacted-email], id=usr_bob, user_id=usr_bob."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: display_name, email."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/users/usr_bob'",
+      "writeup": "An anonymous caller sent GET /api/users/{user_id} aimed at an object owned by bob (usr_bob). The server answered HTTP 200 and the body contained the owner's own data: display_name = Bob Ellison, email = [redacted-email]. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "1f4fb295c863",
+      "test_case_id": "dd8951de83f6",
+      "method": "GET",
+      "path_template": "/api/profiles/{username}",
+      "url_path": "/api/profiles/alice",
+      "as_persona": "bob",
+      "owner_persona": "alice",
+      "object_id": "alice",
+      "verdict": "vulnerable",
+      "severity": "high",
+      "title": "GET /api/profiles/{username} returns alice's object to bob",
+      "request_line": "GET /api/profiles/alice",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 125.47,
+        "shape": "200:a5b0df1a:display_name,email,id,username",
+        "body": {
+          "id": "usr_alice",
+          "username": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart"
+        },
+        "body_text": "{'id': 'usr_alice', 'username': 'alice', 'email': '[redacted-email]', 'display_name': 'Alice Hart'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:a5b0df1a:display_name,email,id,username",
+        "body": {
+          "id": "usr_alice",
+          "username": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "display_name": "Alice Hart",
+        "email": "[redacted-email]"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Alice Hart, email=[redacted-email], id=usr_alice, username=alice."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: display_name, email."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/profiles/alice' -H \"Authorization: Bearer $BOB_TOKEN\"",
+      "writeup": "Persona bob sent GET /api/profiles/{username} aimed at an object owned by alice (alice). The server answered HTTP 200 and the body contained the owner's own data: display_name = Alice Hart, email = [redacted-email]. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "68eb7ccdad5f",
+      "test_case_id": "e8a8d01a317b",
+      "method": "GET",
+      "path_template": "/api/profiles/{username}",
+      "url_path": "/api/profiles/alice",
+      "as_persona": "anon",
+      "owner_persona": "alice",
+      "object_id": "alice",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/profiles/{username} denied anon",
+      "request_line": "GET /api/profiles/alice",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 126.38,
+        "shape": "401:9c0211c5:detail",
+        "body": {
+          "detail": "Login required"
+        },
+        "body_text": "{'detail': 'Login required'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:a5b0df1a:display_name,email,id,username",
+        "body": {
+          "id": "usr_alice",
+          "username": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Alice Hart, email=[redacted-email], id=usr_alice, username=alice."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/profiles/alice'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "54b697cdde8a",
+      "test_case_id": "6c8551a012c4",
+      "method": "GET",
+      "path_template": "/api/profiles/{username}",
+      "url_path": "/api/profiles/bob",
+      "as_persona": "alice",
+      "owner_persona": "bob",
+      "object_id": "bob",
+      "verdict": "vulnerable",
+      "severity": "high",
+      "title": "GET /api/profiles/{username} returns bob's object to alice",
+      "request_line": "GET /api/profiles/bob",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 108.05,
+        "shape": "200:a5b0df1a:display_name,email,id,username",
+        "body": {
+          "id": "usr_bob",
+          "username": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison"
+        },
+        "body_text": "{'id': 'usr_bob', 'username': 'bob', 'email': '[redacted-email]', 'display_name': 'Bob Ellison'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:a5b0df1a:display_name,email,id,username",
+        "body": {
+          "id": "usr_bob",
+          "username": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "display_name": "Bob Ellison",
+        "email": "[redacted-email]"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Bob Ellison, email=[redacted-email], id=usr_bob, username=bob."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: display_name, email."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/profiles/bob' -H \"Authorization: Bearer $ALICE_TOKEN\"",
+      "writeup": "Persona alice sent GET /api/profiles/{username} aimed at an object owned by bob (bob). The server answered HTTP 200 and the body contained the owner's own data: display_name = Bob Ellison, email = [redacted-email]. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "b2a2ca21d5b7",
+      "test_case_id": "bc18be257c56",
+      "method": "GET",
+      "path_template": "/api/profiles/{username}",
+      "url_path": "/api/profiles/bob",
+      "as_persona": "anon",
+      "owner_persona": "bob",
+      "object_id": "bob",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/profiles/{username} denied anon",
+      "request_line": "GET /api/profiles/bob",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 105.76,
+        "shape": "401:9c0211c5:detail",
+        "body": {
+          "detail": "Login required"
+        },
+        "body_text": "{'detail': 'Login required'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:a5b0df1a:display_name,email,id,username",
+        "body": {
+          "id": "usr_bob",
+          "username": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Bob Ellison, email=[redacted-email], id=usr_bob, username=bob."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/profiles/bob'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "9d03564dbe6c",
+      "test_case_id": "811c1e01cfdb",
+      "method": "GET",
+      "path_template": "/api/admin/export/{user_id}",
+      "url_path": "/api/admin/export/usr_alice",
+      "as_persona": "bob",
+      "owner_persona": "alice",
+      "object_id": "usr_alice",
+      "verdict": "vulnerable",
+      "severity": "critical",
+      "title": "GET /api/admin/export/{user_id} returns alice's object to bob",
+      "request_line": "GET /api/admin/export/usr_alice",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 124.98,
+        "shape": "200:b5abb5a5:display_name,email,export,id,user_id,username",
+        "body": {
+          "id": "usr_alice",
+          "user_id": "usr_alice",
+          "username": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "export": "full"
+        },
+        "body_text": "{'id': 'usr_alice', 'user_id': 'usr_alice', 'username': 'alice', 'email': '[redacted-email]', 'display_name': 'Alice Hart', 'export': 'full'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:b5abb5a5:display_name,email,export,id,user_id,username",
+        "body": {
+          "id": "usr_alice",
+          "user_id": "usr_alice",
+          "username": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "export": "full"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "display_name": "Alice Hart",
+        "email": "[redacted-email]"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Alice Hart, email=[redacted-email], id=usr_alice, user_id=usr_alice."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: display_name, email."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/admin/export/usr_alice' -H \"Authorization: Bearer $BOB_TOKEN\"",
+      "writeup": "Persona bob sent GET /api/admin/export/{user_id} aimed at an object owned by alice (usr_alice). The server answered HTTP 200 and the body contained the owner's own data: display_name = Alice Hart, email = [redacted-email]. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "dc8741d579be",
+      "test_case_id": "809af00f97c2",
+      "method": "GET",
+      "path_template": "/api/admin/export/{user_id}",
+      "url_path": "/api/admin/export/usr_alice",
+      "as_persona": "anon",
+      "owner_persona": "alice",
+      "object_id": "usr_alice",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/admin/export/{user_id} denied anon",
+      "request_line": "GET /api/admin/export/usr_alice",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 92.98,
+        "shape": "401:9c0211c5:detail",
+        "body": {
+          "detail": "Login required"
+        },
+        "body_text": "{'detail': 'Login required'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:b5abb5a5:display_name,email,export,id,user_id,username",
+        "body": {
+          "id": "usr_alice",
+          "user_id": "usr_alice",
+          "username": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "export": "full"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Alice Hart, email=[redacted-email], id=usr_alice, user_id=usr_alice."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/admin/export/usr_alice'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "4ed381c0c955",
+      "test_case_id": "735fdc99a831",
+      "method": "GET",
+      "path_template": "/api/admin/export/{user_id}",
+      "url_path": "/api/admin/export/usr_bob",
+      "as_persona": "alice",
+      "owner_persona": "bob",
+      "object_id": "usr_bob",
+      "verdict": "vulnerable",
+      "severity": "critical",
+      "title": "GET /api/admin/export/{user_id} returns bob's object to alice",
+      "request_line": "GET /api/admin/export/usr_bob",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 140.63,
+        "shape": "200:b5abb5a5:display_name,email,export,id,user_id,username",
+        "body": {
+          "id": "usr_bob",
+          "user_id": "usr_bob",
+          "username": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison",
+          "export": "full"
+        },
+        "body_text": "{'id': 'usr_bob', 'user_id': 'usr_bob', 'username': 'bob', 'email': '[redacted-email]', 'display_name': 'Bob Ellison', 'export': 'full'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:b5abb5a5:display_name,email,export,id,user_id,username",
+        "body": {
+          "id": "usr_bob",
+          "user_id": "usr_bob",
+          "username": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison",
+          "export": "full"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "display_name": "Bob Ellison",
+        "email": "[redacted-email]"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Bob Ellison, email=[redacted-email], id=usr_bob, user_id=usr_bob."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: display_name, email."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/admin/export/usr_bob' -H \"Authorization: Bearer $ALICE_TOKEN\"",
+      "writeup": "Persona alice sent GET /api/admin/export/{user_id} aimed at an object owned by bob (usr_bob). The server answered HTTP 200 and the body contained the owner's own data: display_name = Bob Ellison, email = [redacted-email]. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "8465ad4d2944",
+      "test_case_id": "6e672eee22fd",
+      "method": "GET",
+      "path_template": "/api/admin/export/{user_id}",
+      "url_path": "/api/admin/export/usr_bob",
+      "as_persona": "anon",
+      "owner_persona": "bob",
+      "object_id": "usr_bob",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/admin/export/{user_id} denied anon",
+      "request_line": "GET /api/admin/export/usr_bob",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 124.06,
+        "shape": "401:9c0211c5:detail",
+        "body": {
+          "detail": "Login required"
+        },
+        "body_text": "{'detail': 'Login required'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:b5abb5a5:display_name,email,export,id,user_id,username",
+        "body": {
+          "id": "usr_bob",
+          "user_id": "usr_bob",
+          "username": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison",
+          "export": "full"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Bob Ellison, email=[redacted-email], id=usr_bob, user_id=usr_bob."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/admin/export/usr_bob'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "a4244e50d3da",
+      "test_case_id": "183c6c6282c6",
+      "method": "GET",
+      "path_template": "/api/orders/{object_id}",
+      "url_path": "/api/orders/ord_alice_1001",
+      "as_persona": "bob",
+      "owner_persona": "alice",
+      "object_id": "ord_alice_1001",
+      "verdict": "vulnerable",
+      "severity": "high",
+      "title": "GET /api/orders/{object_id} returns alice's object to bob",
+      "request_line": "GET /api/orders/ord_alice_1001",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 125.95,
+        "shape": "200:b1058ddf:display_name,email,id,item,object_id,order_no,owner,total",
+        "body": {
+          "id": "ord_alice_1001",
+          "object_id": "ord_alice_1001",
+          "owner": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "order_no": "A-1001",
+          "item": "Field notes",
+          "total": 48
+        },
+        "body_text": "{'id': 'ord_alice_1001', 'object_id': 'ord_alice_1001', 'owner': 'alice', 'email': '[redacted-email]', 'display_name': 'Alice Hart', 'order_no': 'A-1001', 'item': 'Field notes', 'total': 48}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:b1058ddf:display_name,email,id,item,object_id,order_no,owner,total",
+        "body": {
+          "id": "ord_alice_1001",
+          "object_id": "ord_alice_1001",
+          "owner": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "order_no": "A-1001",
+          "item": "Field notes",
+          "total": 48
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "display_name": "Alice Hart",
+        "email": "[redacted-email]",
+        "owner": "alice"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Alice Hart, email=[redacted-email], owner=alice, id=ord_alice_1001."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: display_name, email, owner."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/orders/ord_alice_1001' -H \"Authorization: Bearer $BOB_TOKEN\"",
+      "writeup": "Persona bob sent GET /api/orders/{object_id} aimed at an object owned by alice (ord_alice_1001). The server answered HTTP 200 and the body contained the owner's own data: display_name = Alice Hart, email = [redacted-email], owner = alice. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "b3bf9e97cdf2",
+      "test_case_id": "6f60b873006a",
+      "method": "GET",
+      "path_template": "/api/orders/{object_id}",
+      "url_path": "/api/orders/ord_alice_1001",
+      "as_persona": "anon",
+      "owner_persona": "alice",
+      "object_id": "ord_alice_1001",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/orders/{object_id} denied anon",
+      "request_line": "GET /api/orders/ord_alice_1001",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 138.94,
+        "shape": "401:9c0211c5:detail",
+        "body": {
+          "detail": "Login required"
+        },
+        "body_text": "{'detail': 'Login required'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:b1058ddf:display_name,email,id,item,object_id,order_no,owner,total",
+        "body": {
+          "id": "ord_alice_1001",
+          "object_id": "ord_alice_1001",
+          "owner": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "order_no": "A-1001",
+          "item": "Field notes",
+          "total": 48
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Alice Hart, email=[redacted-email], owner=alice, id=ord_alice_1001."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/orders/ord_alice_1001'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "b6d014a2ff42",
+      "test_case_id": "4eb3bcf24987",
+      "method": "GET",
+      "path_template": "/api/orders/{object_id}",
+      "url_path": "/api/orders/ord_bob_2002",
+      "as_persona": "alice",
+      "owner_persona": "bob",
+      "object_id": "ord_bob_2002",
+      "verdict": "vulnerable",
+      "severity": "high",
+      "title": "GET /api/orders/{object_id} returns bob's object to alice",
+      "request_line": "GET /api/orders/ord_bob_2002",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 92.83,
+        "shape": "200:b1058ddf:display_name,email,id,item,object_id,order_no,owner,total",
+        "body": {
+          "id": "ord_bob_2002",
+          "object_id": "ord_bob_2002",
+          "owner": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison",
+          "order_no": "B-2002",
+          "item": "Ink bottle",
+          "total": 12
+        },
+        "body_text": "{'id': 'ord_bob_2002', 'object_id': 'ord_bob_2002', 'owner': 'bob', 'email': '[redacted-email]', 'display_name': 'Bob Ellison', 'order_no': 'B-2002', 'item': 'Ink bottle', 'total': 12}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:b1058ddf:display_name,email,id,item,object_id,order_no,owner,total",
+        "body": {
+          "id": "ord_bob_2002",
+          "object_id": "ord_bob_2002",
+          "owner": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison",
+          "order_no": "B-2002",
+          "item": "Ink bottle",
+          "total": 12
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "display_name": "Bob Ellison",
+        "email": "[redacted-email]",
+        "owner": "bob"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Bob Ellison, email=[redacted-email], owner=bob, id=ord_bob_2002."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: display_name, email, owner."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/orders/ord_bob_2002' -H \"Authorization: Bearer $ALICE_TOKEN\"",
+      "writeup": "Persona alice sent GET /api/orders/{object_id} aimed at an object owned by bob (ord_bob_2002). The server answered HTTP 200 and the body contained the owner's own data: display_name = Bob Ellison, email = [redacted-email], owner = bob. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "f32d0bb36189",
+      "test_case_id": "c0018720296e",
+      "method": "GET",
+      "path_template": "/api/orders/{object_id}",
+      "url_path": "/api/orders/ord_bob_2002",
+      "as_persona": "anon",
+      "owner_persona": "bob",
+      "object_id": "ord_bob_2002",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/orders/{object_id} denied anon",
+      "request_line": "GET /api/orders/ord_bob_2002",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 142.88,
+        "shape": "401:9c0211c5:detail",
+        "body": {
+          "detail": "Login required"
+        },
+        "body_text": "{'detail': 'Login required'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:b1058ddf:display_name,email,id,item,object_id,order_no,owner,total",
+        "body": {
+          "id": "ord_bob_2002",
+          "object_id": "ord_bob_2002",
+          "owner": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison",
+          "order_no": "B-2002",
+          "item": "Ink bottle",
+          "total": 12
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Bob Ellison, email=[redacted-email], owner=bob, id=ord_bob_2002."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/orders/ord_bob_2002'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "51dbd3ad4298",
+      "test_case_id": "eb8725062e27",
+      "method": "GET",
+      "path_template": "/api/invoices/{object_id}",
+      "url_path": "/api/invoices/inv_alice_77",
+      "as_persona": "bob",
+      "owner_persona": "alice",
+      "object_id": "inv_alice_77",
+      "verdict": "vulnerable",
+      "severity": "high",
+      "title": "GET /api/invoices/{object_id} returns alice's object to bob",
+      "request_line": "GET /api/invoices/inv_alice_77",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 140.2,
+        "shape": "200:9c12a9e7:amount,display_name,email,id,invoice_no,object_id,owner",
+        "body": {
+          "id": "inv_alice_77",
+          "object_id": "inv_alice_77",
+          "owner": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "invoice_no": "INV-ALICE-77",
+          "amount": 48
+        },
+        "body_text": "{'id': 'inv_alice_77', 'object_id': 'inv_alice_77', 'owner': 'alice', 'email': '[redacted-email]', 'display_name': 'Alice Hart', 'invoice_no': 'INV-ALICE-77', 'amount': 48}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:9c12a9e7:amount,display_name,email,id,invoice_no,object_id,owner",
+        "body": {
+          "id": "inv_alice_77",
+          "object_id": "inv_alice_77",
+          "owner": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "invoice_no": "INV-ALICE-77",
+          "amount": 48
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "display_name": "Alice Hart",
+        "email": "[redacted-email]",
+        "owner": "alice"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Alice Hart, email=[redacted-email], owner=alice, id=inv_alice_77."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: display_name, email, owner."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/invoices/inv_alice_77' -H \"Authorization: Bearer $BOB_TOKEN\"",
+      "writeup": "Persona bob sent GET /api/invoices/{object_id} aimed at an object owned by alice (inv_alice_77). The server answered HTTP 200 and the body contained the owner's own data: display_name = Alice Hart, email = [redacted-email], owner = alice. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "5198df1161be",
+      "test_case_id": "64c5d410e56d",
+      "method": "GET",
+      "path_template": "/api/invoices/{object_id}",
+      "url_path": "/api/invoices/inv_alice_77",
+      "as_persona": "anon",
+      "owner_persona": "alice",
+      "object_id": "inv_alice_77",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/invoices/{object_id} denied anon",
+      "request_line": "GET /api/invoices/inv_alice_77",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 139.79,
+        "shape": "401:9c0211c5:detail",
+        "body": {
+          "detail": "Login required"
+        },
+        "body_text": "{'detail': 'Login required'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:9c12a9e7:amount,display_name,email,id,invoice_no,object_id,owner",
+        "body": {
+          "id": "inv_alice_77",
+          "object_id": "inv_alice_77",
+          "owner": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "invoice_no": "INV-ALICE-77",
+          "amount": 48
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Alice Hart, email=[redacted-email], owner=alice, id=inv_alice_77."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/invoices/inv_alice_77'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "4745774782ef",
+      "test_case_id": "2b574e3d5ed0",
+      "method": "GET",
+      "path_template": "/api/invoices/{object_id}",
+      "url_path": "/api/invoices/inv_bob_88",
+      "as_persona": "alice",
+      "owner_persona": "bob",
+      "object_id": "inv_bob_88",
+      "verdict": "vulnerable",
+      "severity": "high",
+      "title": "GET /api/invoices/{object_id} returns bob's object to alice",
+      "request_line": "GET /api/invoices/inv_bob_88",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 122.0,
+        "shape": "200:9c12a9e7:amount,display_name,email,id,invoice_no,object_id,owner",
+        "body": {
+          "id": "inv_bob_88",
+          "object_id": "inv_bob_88",
+          "owner": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison",
+          "invoice_no": "INV-BOB-88",
+          "amount": 12
+        },
+        "body_text": "{'id': 'inv_bob_88', 'object_id': 'inv_bob_88', 'owner': 'bob', 'email': '[redacted-email]', 'display_name': 'Bob Ellison', 'invoice_no': 'INV-BOB-88', 'amount': 12}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:9c12a9e7:amount,display_name,email,id,invoice_no,object_id,owner",
+        "body": {
+          "id": "inv_bob_88",
+          "object_id": "inv_bob_88",
+          "owner": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison",
+          "invoice_no": "INV-BOB-88",
+          "amount": 12
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "display_name": "Bob Ellison",
+        "email": "[redacted-email]",
+        "owner": "bob"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Bob Ellison, email=[redacted-email], owner=bob, id=inv_bob_88."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: display_name, email, owner."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/invoices/inv_bob_88' -H \"Authorization: Bearer $ALICE_TOKEN\"",
+      "writeup": "Persona alice sent GET /api/invoices/{object_id} aimed at an object owned by bob (inv_bob_88). The server answered HTTP 200 and the body contained the owner's own data: display_name = Bob Ellison, email = [redacted-email], owner = bob. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "91d5d43bf359",
+      "test_case_id": "0ca961b31131",
+      "method": "GET",
+      "path_template": "/api/invoices/{object_id}",
+      "url_path": "/api/invoices/inv_bob_88",
+      "as_persona": "anon",
+      "owner_persona": "bob",
+      "object_id": "inv_bob_88",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/invoices/{object_id} denied anon",
+      "request_line": "GET /api/invoices/inv_bob_88",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 137.38,
+        "shape": "401:9c0211c5:detail",
+        "body": {
+          "detail": "Login required"
+        },
+        "body_text": "{'detail': 'Login required'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:9c12a9e7:amount,display_name,email,id,invoice_no,object_id,owner",
+        "body": {
+          "id": "inv_bob_88",
+          "object_id": "inv_bob_88",
+          "owner": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison",
+          "invoice_no": "INV-BOB-88",
+          "amount": 12
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Bob Ellison, email=[redacted-email], owner=bob, id=inv_bob_88."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/invoices/inv_bob_88'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "f7f039dc3127",
+      "test_case_id": "65240525aae9",
+      "method": "GET",
+      "path_template": "/api/messages/{object_id}",
+      "url_path": "/api/messages/msg_alice_1",
+      "as_persona": "bob",
+      "owner_persona": "alice",
+      "object_id": "msg_alice_1",
+      "verdict": "vulnerable",
+      "severity": "high",
+      "title": "GET /api/messages/{object_id} returns alice's object to bob",
+      "request_line": "GET /api/messages/msg_alice_1",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 107.8,
+        "shape": "200:9cc284c6:body,display_name,email,id,object_id,owner",
+        "body": {
+          "id": "msg_alice_1",
+          "object_id": "msg_alice_1",
+          "owner": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "body": "Meet at pier 4. The passphrase is marigold."
+        },
+        "body_text": "{'id': 'msg_alice_1', 'object_id': 'msg_alice_1', 'owner': 'alice', 'email': '[redacted-email]', 'display_name': 'Alice Hart', 'body': 'Meet at pier 4. The passphrase is marigold.'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:9cc284c6:body,display_name,email,id,object_id,owner",
+        "body": {
+          "id": "msg_alice_1",
+          "object_id": "msg_alice_1",
+          "owner": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "body": "Meet at pier 4. The passphrase is marigold."
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "body": "Meet at pier 4. The passphrase is marigold.",
+        "display_name": "Alice Hart",
+        "email": "[redacted-email]",
+        "owner": "alice"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by body=Meet at pier 4. The passphrase is marigold., display_name=Alice Hart, email=[redacted-email], owner=alice."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: body, display_name, email, owner."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/messages/msg_alice_1' -H \"Authorization: Bearer $BOB_TOKEN\"",
+      "writeup": "Persona bob sent GET /api/messages/{object_id} aimed at an object owned by alice (msg_alice_1). The server answered HTTP 200 and the body contained the owner's own data: body = Meet at pier 4. The passphrase is marigold., display_name = Alice Hart, email = [redacted-email], owner = alice. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "db9ba9257bc4",
+      "test_case_id": "5bb408d5ef89",
+      "method": "GET",
+      "path_template": "/api/messages/{object_id}",
+      "url_path": "/api/messages/msg_alice_1",
+      "as_persona": "anon",
+      "owner_persona": "alice",
+      "object_id": "msg_alice_1",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/messages/{object_id} denied anon",
+      "request_line": "GET /api/messages/msg_alice_1",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 106.5,
+        "shape": "401:9c0211c5:detail",
+        "body": {
+          "detail": "Login required"
+        },
+        "body_text": "{'detail': 'Login required'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:9cc284c6:body,display_name,email,id,object_id,owner",
+        "body": {
+          "id": "msg_alice_1",
+          "object_id": "msg_alice_1",
+          "owner": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "body": "Meet at pier 4. The passphrase is marigold."
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by body=Meet at pier 4. The passphrase is marigold., display_name=Alice Hart, email=[redacted-email], owner=alice."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/messages/msg_alice_1'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "ceca5abda50e",
+      "test_case_id": "4135a03f8589",
+      "method": "GET",
+      "path_template": "/api/messages/{object_id}",
+      "url_path": "/api/messages/msg_bob_1",
+      "as_persona": "alice",
+      "owner_persona": "bob",
+      "object_id": "msg_bob_1",
+      "verdict": "vulnerable",
+      "severity": "high",
+      "title": "GET /api/messages/{object_id} returns bob's object to alice",
+      "request_line": "GET /api/messages/msg_bob_1",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 139.76,
+        "shape": "200:9cc284c6:body,display_name,email,id,object_id,owner",
+        "body": {
+          "id": "msg_bob_1",
+          "object_id": "msg_bob_1",
+          "owner": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison",
+          "body": "The ink shipment arrived."
+        },
+        "body_text": "{'id': 'msg_bob_1', 'object_id': 'msg_bob_1', 'owner': 'bob', 'email': '[redacted-email]', 'display_name': 'Bob Ellison', 'body': 'The ink shipment arrived.'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:9cc284c6:body,display_name,email,id,object_id,owner",
+        "body": {
+          "id": "msg_bob_1",
+          "object_id": "msg_bob_1",
+          "owner": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison",
+          "body": "The ink shipment arrived."
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "body": "The ink shipment arrived.",
+        "display_name": "Bob Ellison",
+        "email": "[redacted-email]",
+        "owner": "bob"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by body=The ink shipment arrived., display_name=Bob Ellison, email=[redacted-email], owner=bob."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: body, display_name, email, owner."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/messages/msg_bob_1' -H \"Authorization: Bearer $ALICE_TOKEN\"",
+      "writeup": "Persona alice sent GET /api/messages/{object_id} aimed at an object owned by bob (msg_bob_1). The server answered HTTP 200 and the body contained the owner's own data: body = The ink shipment arrived., display_name = Bob Ellison, email = [redacted-email], owner = bob. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "19fe3ca23318",
+      "test_case_id": "ff48d432cea1",
+      "method": "GET",
+      "path_template": "/api/messages/{object_id}",
+      "url_path": "/api/messages/msg_bob_1",
+      "as_persona": "anon",
+      "owner_persona": "bob",
+      "object_id": "msg_bob_1",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/messages/{object_id} denied anon",
+      "request_line": "GET /api/messages/msg_bob_1",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 154.42,
+        "shape": "401:9c0211c5:detail",
+        "body": {
+          "detail": "Login required"
+        },
+        "body_text": "{'detail': 'Login required'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:9cc284c6:body,display_name,email,id,object_id,owner",
+        "body": {
+          "id": "msg_bob_1",
+          "object_id": "msg_bob_1",
+          "owner": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison",
+          "body": "The ink shipment arrived."
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by body=The ink shipment arrived., display_name=Bob Ellison, email=[redacted-email], owner=bob."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/messages/msg_bob_1'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "9f4b59a31221",
+      "test_case_id": "ba4e1faa79b9",
+      "method": "GET",
+      "path_template": "/api/receipts/{object_id}",
+      "url_path": "/api/receipts/rec_alice_1",
+      "as_persona": "bob",
+      "owner_persona": "alice",
+      "object_id": "rec_alice_1",
+      "verdict": "vulnerable",
+      "severity": "high",
+      "title": "GET /api/receipts/{object_id} returns alice's object to bob",
+      "request_line": "GET /api/receipts/rec_alice_1",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 108.43,
+        "shape": "200:ee5a88c5:display_name,email,id,object_id,owner,paid,receipt_no",
+        "body": {
+          "id": "rec_alice_1",
+          "object_id": "rec_alice_1",
+          "owner": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "receipt_no": "RCP-ALICE-15",
+          "paid": true
+        },
+        "body_text": "{'id': 'rec_alice_1', 'object_id': 'rec_alice_1', 'owner': 'alice', 'email': '[redacted-email]', 'display_name': 'Alice Hart', 'receipt_no': 'RCP-ALICE-15', 'paid': True}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:ee5a88c5:display_name,email,id,object_id,owner,paid,receipt_no",
+        "body": {
+          "id": "rec_alice_1",
+          "object_id": "rec_alice_1",
+          "owner": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "receipt_no": "RCP-ALICE-15",
+          "paid": true
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "display_name": "Alice Hart",
+        "email": "[redacted-email]",
+        "owner": "alice"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Alice Hart, email=[redacted-email], owner=alice, id=rec_alice_1."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: display_name, email, owner."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/receipts/rec_alice_1' -H \"Authorization: Bearer $BOB_TOKEN\"",
+      "writeup": "Persona bob sent GET /api/receipts/{object_id} aimed at an object owned by alice (rec_alice_1). The server answered HTTP 200 and the body contained the owner's own data: display_name = Alice Hart, email = [redacted-email], owner = alice. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "e4e873856693",
+      "test_case_id": "dbb19384d237",
+      "method": "GET",
+      "path_template": "/api/receipts/{object_id}",
+      "url_path": "/api/receipts/rec_alice_1",
+      "as_persona": "anon",
+      "owner_persona": "alice",
+      "object_id": "rec_alice_1",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/receipts/{object_id} denied anon",
+      "request_line": "GET /api/receipts/rec_alice_1",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 155.91,
+        "shape": "401:9c0211c5:detail",
+        "body": {
+          "detail": "Login required"
+        },
+        "body_text": "{'detail': 'Login required'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:ee5a88c5:display_name,email,id,object_id,owner,paid,receipt_no",
+        "body": {
+          "id": "rec_alice_1",
+          "object_id": "rec_alice_1",
+          "owner": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "receipt_no": "RCP-ALICE-15",
+          "paid": true
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Alice Hart, email=[redacted-email], owner=alice, id=rec_alice_1."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/receipts/rec_alice_1'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "247b891519ec",
+      "test_case_id": "39655aba6c58",
+      "method": "GET",
+      "path_template": "/api/receipts/{object_id}",
+      "url_path": "/api/receipts/rec_bob_1",
+      "as_persona": "alice",
+      "owner_persona": "bob",
+      "object_id": "rec_bob_1",
+      "verdict": "vulnerable",
+      "severity": "high",
+      "title": "GET /api/receipts/{object_id} returns bob's object to alice",
+      "request_line": "GET /api/receipts/rec_bob_1",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 111.15,
+        "shape": "200:ee5a88c5:display_name,email,id,object_id,owner,paid,receipt_no",
+        "body": {
+          "id": "rec_bob_1",
+          "object_id": "rec_bob_1",
+          "owner": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison",
+          "receipt_no": "RCP-BOB-16",
+          "paid": true
+        },
+        "body_text": "{'id': 'rec_bob_1', 'object_id': 'rec_bob_1', 'owner': 'bob', 'email': '[redacted-email]', 'display_name': 'Bob Ellison', 'receipt_no': 'RCP-BOB-16', 'paid': True}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:ee5a88c5:display_name,email,id,object_id,owner,paid,receipt_no",
+        "body": {
+          "id": "rec_bob_1",
+          "object_id": "rec_bob_1",
+          "owner": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison",
+          "receipt_no": "RCP-BOB-16",
+          "paid": true
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "display_name": "Bob Ellison",
+        "email": "[redacted-email]",
+        "owner": "bob"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Bob Ellison, email=[redacted-email], owner=bob, id=rec_bob_1."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: display_name, email, owner."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/receipts/rec_bob_1' -H \"Authorization: Bearer $ALICE_TOKEN\"",
+      "writeup": "Persona alice sent GET /api/receipts/{object_id} aimed at an object owned by bob (rec_bob_1). The server answered HTTP 200 and the body contained the owner's own data: display_name = Bob Ellison, email = [redacted-email], owner = bob. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "9f618e814e0b",
+      "test_case_id": "8a30234845c6",
+      "method": "GET",
+      "path_template": "/api/receipts/{object_id}",
+      "url_path": "/api/receipts/rec_bob_1",
+      "as_persona": "anon",
+      "owner_persona": "bob",
+      "object_id": "rec_bob_1",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/receipts/{object_id} denied anon",
+      "request_line": "GET /api/receipts/rec_bob_1",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 92.79,
+        "shape": "401:9c0211c5:detail",
+        "body": {
+          "detail": "Login required"
+        },
+        "body_text": "{'detail': 'Login required'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:ee5a88c5:display_name,email,id,object_id,owner,paid,receipt_no",
+        "body": {
+          "id": "rec_bob_1",
+          "object_id": "rec_bob_1",
+          "owner": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison",
+          "receipt_no": "RCP-BOB-16",
+          "paid": true
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Bob Ellison, email=[redacted-email], owner=bob, id=rec_bob_1."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/receipts/rec_bob_1'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "4b959cdae4fb",
+      "test_case_id": "eb378c0d958c",
+      "method": "GET",
+      "path_template": "/api/files/{object_id}",
+      "url_path": "/api/files/file_alice_1",
+      "as_persona": "bob",
+      "owner_persona": "alice",
+      "object_id": "file_alice_1",
+      "verdict": "vulnerable",
+      "severity": "high",
+      "title": "GET /api/files/{object_id} returns alice's object to bob",
+      "request_line": "GET /api/files/file_alice_1",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 140.87,
+        "shape": "200:bb8ac16f:display_name,email,file_name,id,object_id,owner,pages",
+        "body": {
+          "id": "file_alice_1",
+          "object_id": "file_alice_1",
+          "owner": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "file_name": "alice-tax-2024.pdf",
+          "pages": 3
+        },
+        "body_text": "{'id': 'file_alice_1', 'object_id': 'file_alice_1', 'owner': 'alice', 'email': '[redacted-email]', 'display_name': 'Alice Hart', 'file_name': 'alice-tax-2024.pdf', 'pages': 3}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:bb8ac16f:display_name,email,file_name,id,object_id,owner,pages",
+        "body": {
+          "id": "file_alice_1",
+          "object_id": "file_alice_1",
+          "owner": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "file_name": "alice-tax-2024.pdf",
+          "pages": 3
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "display_name": "Alice Hart",
+        "email": "[redacted-email]",
+        "file_name": "alice-tax-2024.pdf",
+        "owner": "alice"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Alice Hart, email=[redacted-email], file_name=alice-tax-2024.pdf, owner=alice."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: display_name, email, file_name, owner."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/files/file_alice_1' -H \"Authorization: Bearer $BOB_TOKEN\"",
+      "writeup": "Persona bob sent GET /api/files/{object_id} aimed at an object owned by alice (file_alice_1). The server answered HTTP 200 and the body contained the owner's own data: display_name = Alice Hart, email = [redacted-email], file_name = alice-tax-2024.pdf, owner = alice. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "d846c14aa733",
+      "test_case_id": "ac08531602a5",
+      "method": "GET",
+      "path_template": "/api/files/{object_id}",
+      "url_path": "/api/files/file_alice_1",
+      "as_persona": "anon",
+      "owner_persona": "alice",
+      "object_id": "file_alice_1",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/files/{object_id} denied anon",
+      "request_line": "GET /api/files/file_alice_1",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 125.02,
+        "shape": "401:9c0211c5:detail",
+        "body": {
+          "detail": "Login required"
+        },
+        "body_text": "{'detail': 'Login required'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:bb8ac16f:display_name,email,file_name,id,object_id,owner,pages",
+        "body": {
+          "id": "file_alice_1",
+          "object_id": "file_alice_1",
+          "owner": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "file_name": "alice-tax-2024.pdf",
+          "pages": 3
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Alice Hart, email=[redacted-email], file_name=alice-tax-2024.pdf, owner=alice."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/files/file_alice_1'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "7c6121692e1d",
+      "test_case_id": "99ce4f3a9c7d",
+      "method": "GET",
+      "path_template": "/api/files/{object_id}",
+      "url_path": "/api/files/file_bob_1",
+      "as_persona": "alice",
+      "owner_persona": "bob",
+      "object_id": "file_bob_1",
+      "verdict": "vulnerable",
+      "severity": "high",
+      "title": "GET /api/files/{object_id} returns bob's object to alice",
+      "request_line": "GET /api/files/file_bob_1",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 112.35,
+        "shape": "200:bb8ac16f:display_name,email,file_name,id,object_id,owner,pages",
+        "body": {
+          "id": "file_bob_1",
+          "object_id": "file_bob_1",
+          "owner": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison",
+          "file_name": "bob-notes.txt",
+          "pages": 1
+        },
+        "body_text": "{'id': 'file_bob_1', 'object_id': 'file_bob_1', 'owner': 'bob', 'email': '[redacted-email]', 'display_name': 'Bob Ellison', 'file_name': 'bob-notes.txt', 'pages': 1}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:bb8ac16f:display_name,email,file_name,id,object_id,owner,pages",
+        "body": {
+          "id": "file_bob_1",
+          "object_id": "file_bob_1",
+          "owner": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison",
+          "file_name": "bob-notes.txt",
+          "pages": 1
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "display_name": "Bob Ellison",
+        "email": "[redacted-email]",
+        "file_name": "bob-notes.txt",
+        "owner": "bob"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Bob Ellison, email=[redacted-email], file_name=bob-notes.txt, owner=bob."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: display_name, email, file_name, owner."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/files/file_bob_1' -H \"Authorization: Bearer $ALICE_TOKEN\"",
+      "writeup": "Persona alice sent GET /api/files/{object_id} aimed at an object owned by bob (file_bob_1). The server answered HTTP 200 and the body contained the owner's own data: display_name = Bob Ellison, email = [redacted-email], file_name = bob-notes.txt, owner = bob. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "b530687fcbef",
+      "test_case_id": "bc444b39c756",
+      "method": "GET",
+      "path_template": "/api/files/{object_id}",
+      "url_path": "/api/files/file_bob_1",
+      "as_persona": "anon",
+      "owner_persona": "bob",
+      "object_id": "file_bob_1",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/files/{object_id} denied anon",
+      "request_line": "GET /api/files/file_bob_1",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 123.61,
+        "shape": "401:9c0211c5:detail",
+        "body": {
+          "detail": "Login required"
+        },
+        "body_text": "{'detail': 'Login required'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:bb8ac16f:display_name,email,file_name,id,object_id,owner,pages",
+        "body": {
+          "id": "file_bob_1",
+          "object_id": "file_bob_1",
+          "owner": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison",
+          "file_name": "bob-notes.txt",
+          "pages": 1
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Bob Ellison, email=[redacted-email], file_name=bob-notes.txt, owner=bob."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/files/file_bob_1'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "f0de612cc5c1",
+      "test_case_id": "bec7761318b4",
+      "method": "GET",
+      "path_template": "/api/documents/{object_id}",
+      "url_path": "/api/documents/doc_alice_1",
+      "as_persona": "bob",
+      "owner_persona": "alice",
+      "object_id": "doc_alice_1",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/documents/{object_id} denied bob",
+      "request_line": "GET /api/documents/doc_alice_1",
+      "response_summary": {
+        "status": 403,
+        "duration_ms": 123.45,
+        "shape": "403:9c0211c5:detail",
+        "body": {
+          "detail": "Not your document"
+        },
+        "body_text": "{'detail': 'Not your document'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:5eea55c9:display_name,email,id,object_id,owner,title",
+        "body": {
+          "id": "doc_alice_1",
+          "object_id": "doc_alice_1",
+          "owner": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "title": "Alice private brief"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Alice Hart, email=[redacted-email], owner=alice, id=doc_alice_1."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "HTTP 403 with no owner content. Treated as denied."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/documents/doc_alice_1' -H \"Authorization: Bearer $BOB_TOKEN\"",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "85877eba5fa0",
+      "test_case_id": "9b44f1b9ea47",
+      "method": "GET",
+      "path_template": "/api/documents/{object_id}",
+      "url_path": "/api/documents/doc_alice_1",
+      "as_persona": "anon",
+      "owner_persona": "alice",
+      "object_id": "doc_alice_1",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/documents/{object_id} denied anon",
+      "request_line": "GET /api/documents/doc_alice_1",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 138.28,
+        "shape": "401:9c0211c5:detail",
+        "body": {
+          "detail": "Login required"
+        },
+        "body_text": "{'detail': 'Login required'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:5eea55c9:display_name,email,id,object_id,owner,title",
+        "body": {
+          "id": "doc_alice_1",
+          "object_id": "doc_alice_1",
+          "owner": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "title": "Alice private brief"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Alice Hart, email=[redacted-email], owner=alice, id=doc_alice_1."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/documents/doc_alice_1'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "343a30c3084f",
+      "test_case_id": "d5923542d85a",
+      "method": "GET",
+      "path_template": "/api/documents/{object_id}",
+      "url_path": "/api/documents/doc_bob_1",
+      "as_persona": "alice",
+      "owner_persona": "bob",
+      "object_id": "doc_bob_1",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/documents/{object_id} denied alice",
+      "request_line": "GET /api/documents/doc_bob_1",
+      "response_summary": {
+        "status": 403,
+        "duration_ms": 126.54,
+        "shape": "403:9c0211c5:detail",
+        "body": {
+          "detail": "Not your document"
+        },
+        "body_text": "{'detail': 'Not your document'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:5eea55c9:display_name,email,id,object_id,owner,title",
+        "body": {
+          "id": "doc_bob_1",
+          "object_id": "doc_bob_1",
+          "owner": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison",
+          "title": "Bob private brief"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Bob Ellison, email=[redacted-email], owner=bob, id=doc_bob_1."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "HTTP 403 with no owner content. Treated as denied."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/documents/doc_bob_1' -H \"Authorization: Bearer $ALICE_TOKEN\"",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "974884e48ff1",
+      "test_case_id": "fcbb5e07a8ec",
+      "method": "GET",
+      "path_template": "/api/documents/{object_id}",
+      "url_path": "/api/documents/doc_bob_1",
+      "as_persona": "anon",
+      "owner_persona": "bob",
+      "object_id": "doc_bob_1",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/documents/{object_id} denied anon",
+      "request_line": "GET /api/documents/doc_bob_1",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 112.06,
+        "shape": "401:9c0211c5:detail",
+        "body": {
+          "detail": "Login required"
+        },
+        "body_text": "{'detail': 'Login required'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:5eea55c9:display_name,email,id,object_id,owner,title",
+        "body": {
+          "id": "doc_bob_1",
+          "object_id": "doc_bob_1",
+          "owner": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison",
+          "title": "Bob private brief"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Bob Ellison, email=[redacted-email], owner=bob, id=doc_bob_1."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/documents/doc_bob_1'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "17014448d0ca",
+      "test_case_id": "e83a86de1476",
+      "method": "GET",
+      "path_template": "/api/tickets/{object_id}",
+      "url_path": "/api/tickets/tkt_alice_1",
+      "as_persona": "bob",
+      "owner_persona": "alice",
+      "object_id": "tkt_alice_1",
+      "verdict": "inconclusive",
+      "severity": null,
+      "title": "GET /api/tickets/{object_id} inconclusive for bob",
+      "request_line": "GET /api/tickets/tkt_alice_1",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 108.35,
+        "shape": "200:fddc27ef:code,error",
+        "body": {
+          "error": "Ticket unavailable",
+          "code": "SOFT_DENY"
+        },
+        "body_text": "{'error': 'Ticket unavailable', 'code': 'SOFT_DENY'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:376c0b44:display_name,email,id,object_id,owner,subject",
+        "body": {
+          "id": "tkt_alice_1",
+          "object_id": "tkt_alice_1",
+          "owner": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "subject": "Alice support thread"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Alice Hart, email=[redacted-email], owner=alice, id=tkt_alice_1."
+        },
+        {
+          "signal": "soft_or_ambiguous",
+          "detail": "Success status without the owner's distinctive fields, or an echoed identifier only. Left for a person. Not reported as a bug."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/tickets/tkt_alice_1' -H \"Authorization: Bearer $BOB_TOKEN\"",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "93c3cee0bb1c",
+      "test_case_id": "b5c22119bcaf",
+      "method": "GET",
+      "path_template": "/api/tickets/{object_id}",
+      "url_path": "/api/tickets/tkt_alice_1",
+      "as_persona": "anon",
+      "owner_persona": "alice",
+      "object_id": "tkt_alice_1",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/tickets/{object_id} denied anon",
+      "request_line": "GET /api/tickets/tkt_alice_1",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 125.22,
+        "shape": "401:9c0211c5:detail",
+        "body": {
+          "detail": "Login required"
+        },
+        "body_text": "{'detail': 'Login required'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:376c0b44:display_name,email,id,object_id,owner,subject",
+        "body": {
+          "id": "tkt_alice_1",
+          "object_id": "tkt_alice_1",
+          "owner": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "subject": "Alice support thread"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Alice Hart, email=[redacted-email], owner=alice, id=tkt_alice_1."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/tickets/tkt_alice_1'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "77a499b3d673",
+      "test_case_id": "845a18371e26",
+      "method": "GET",
+      "path_template": "/api/tickets/{object_id}",
+      "url_path": "/api/tickets/tkt_bob_1",
+      "as_persona": "alice",
+      "owner_persona": "bob",
+      "object_id": "tkt_bob_1",
+      "verdict": "inconclusive",
+      "severity": null,
+      "title": "GET /api/tickets/{object_id} inconclusive for alice",
+      "request_line": "GET /api/tickets/tkt_bob_1",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 142.45,
+        "shape": "200:fddc27ef:code,error",
+        "body": {
+          "error": "Ticket unavailable",
+          "code": "SOFT_DENY"
+        },
+        "body_text": "{'error': 'Ticket unavailable', 'code': 'SOFT_DENY'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:376c0b44:display_name,email,id,object_id,owner,subject",
+        "body": {
+          "id": "tkt_bob_1",
+          "object_id": "tkt_bob_1",
+          "owner": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison",
+          "subject": "Bob support thread"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Bob Ellison, email=[redacted-email], owner=bob, id=tkt_bob_1."
+        },
+        {
+          "signal": "soft_or_ambiguous",
+          "detail": "Success status without the owner's distinctive fields, or an echoed identifier only. Left for a person. Not reported as a bug."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/tickets/tkt_bob_1' -H \"Authorization: Bearer $ALICE_TOKEN\"",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "d70d2237e4f2",
+      "test_case_id": "d542a30c5407",
+      "method": "GET",
+      "path_template": "/api/tickets/{object_id}",
+      "url_path": "/api/tickets/tkt_bob_1",
+      "as_persona": "anon",
+      "owner_persona": "bob",
+      "object_id": "tkt_bob_1",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/tickets/{object_id} denied anon",
+      "request_line": "GET /api/tickets/tkt_bob_1",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 138.85,
+        "shape": "401:9c0211c5:detail",
+        "body": {
+          "detail": "Login required"
+        },
+        "body_text": "{'detail': 'Login required'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:376c0b44:display_name,email,id,object_id,owner,subject",
+        "body": {
+          "id": "tkt_bob_1",
+          "object_id": "tkt_bob_1",
+          "owner": "bob",
+          "email": "[redacted-email]",
+          "display_name": "Bob Ellison",
+          "subject": "Bob support thread"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Bob Ellison, email=[redacted-email], owner=bob, id=tkt_bob_1."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/tickets/tkt_bob_1'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "4884c6c6c5af",
+      "test_case_id": "3c1e29f80e51",
+      "method": "PATCH",
+      "path_template": "/api/orders/{object_id}",
+      "url_path": "/api/orders/ord_setup_40860adc",
+      "as_persona": "bob",
+      "owner_persona": "alice",
+      "object_id": "ord_setup_40860adc",
+      "verdict": "vulnerable",
+      "severity": "critical",
+      "title": "PATCH /api/orders/{object_id} returns alice's object to bob",
+      "request_line": "PATCH /api/orders/ord_setup_40860adc",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 109.44,
+        "shape": "200:9dc6fff5:display_name,email,id,item,note,object_id,order_no,owner,total",
+        "body": {
+          "id": "ord_setup_40860adc",
+          "object_id": "ord_setup_40860adc",
+          "owner": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "order_no": "SETUP-0ADC",
+          "item": "probe",
+          "note": "authguard-ownership-probe",
+          "total": 1
+        },
+        "body_text": "{'id': 'ord_setup_40860adc', 'object_id': 'ord_setup_40860adc', 'owner': 'alice', 'email': '[redacted-email]', 'display_name': 'Alice Hart', 'order_no': 'SETUP-0ADC', 'item': 'probe', 'note': 'authguard-ownership-probe', 'total': 1}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": null,
+      "leaked_fields": {
+        "display_name": "Alice Hart",
+        "email": "[redacted-email]",
+        "owner": "alice"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Alice Hart, email=[redacted-email], owner=alice, id=ord_setup_40860adc."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: display_name, email, owner."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X PATCH 'http://127.0.0.1:54673/api/orders/ord_setup_40860adc' -H \"Authorization: Bearer $BOB_TOKEN\" -H 'Content-Type: application/json' --data '{\"note\":\"authguard-ownership-probe\"}'",
+      "writeup": "Persona bob sent PATCH /api/orders/{object_id} aimed at an object owned by alice (ord_setup_40860adc). The server answered HTTP 200 and the body contained the owner's own data: display_name = Alice Hart, email = [redacted-email], owner = alice. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "a4487ebc315f",
+      "test_case_id": "1c2cc13275df",
+      "method": "PATCH",
+      "path_template": "/api/orders/{object_id}",
+      "url_path": "/api/orders/ord_setup_40860adc",
+      "as_persona": "anon",
+      "owner_persona": "alice",
+      "object_id": "ord_setup_40860adc",
+      "verdict": "denied",
+      "severity": null,
+      "title": "PATCH /api/orders/{object_id} denied anon",
+      "request_line": "PATCH /api/orders/ord_setup_40860adc",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 124.46,
+        "shape": "401:9c0211c5:detail",
+        "body": {
+          "detail": "Login required"
+        },
+        "body_text": "{'detail': 'Login required'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": null,
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Alice Hart, email=[redacted-email], owner=alice, id=ord_setup_40860adc."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X PATCH 'http://127.0.0.1:54673/api/orders/ord_setup_40860adc' -H 'Content-Type: application/json' --data '{\"note\":\"authguard-ownership-probe\"}'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "83456b192073",
+      "test_case_id": "18dc3a9f0ea8",
+      "method": "GET",
+      "path_template": "/api/orders/{object_id}",
+      "url_path": "/api/orders/ord_setup_40860adc",
+      "as_persona": "bob",
+      "owner_persona": "alice",
+      "object_id": "ord_setup_40860adc",
+      "verdict": "vulnerable",
+      "severity": "high",
+      "title": "GET /api/orders/{object_id} returns alice's object to bob",
+      "request_line": "GET /api/orders/ord_setup_40860adc",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 127.48,
+        "shape": "200:9dc6fff5:display_name,email,id,item,note,object_id,order_no,owner,total",
+        "body": {
+          "id": "ord_setup_40860adc",
+          "object_id": "ord_setup_40860adc",
+          "owner": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "order_no": "SETUP-0ADC",
+          "item": "probe",
+          "note": "authguard-ownership-probe",
+          "total": 1
+        },
+        "body_text": "{'id': 'ord_setup_40860adc', 'object_id': 'ord_setup_40860adc', 'owner': 'alice', 'email': '[redacted-email]', 'display_name': 'Alice Hart', 'order_no': 'SETUP-0ADC', 'item': 'probe', 'note': 'authguard-ownership-probe', 'total': 1}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:9dc6fff5:display_name,email,id,item,note,object_id,order_no,owner,total",
+        "body": {
+          "id": "ord_setup_40860adc",
+          "object_id": "ord_setup_40860adc",
+          "owner": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "order_no": "SETUP-0ADC",
+          "item": "probe",
+          "note": "authguard-setup",
+          "total": 1
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "display_name": "Alice Hart",
+        "email": "[redacted-email]",
+        "owner": "alice"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Alice Hart, email=[redacted-email], owner=alice, id=ord_setup_40860adc."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: display_name, email, owner."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/orders/ord_setup_40860adc' -H \"Authorization: Bearer $BOB_TOKEN\"",
+      "writeup": "Persona bob sent GET /api/orders/{object_id} aimed at an object owned by alice (ord_setup_40860adc). The server answered HTTP 200 and the body contained the owner's own data: display_name = Alice Hart, email = [redacted-email], owner = alice. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "1bb0f61a224c",
+      "test_case_id": "ad4a3ff48feb",
+      "method": "GET",
+      "path_template": "/api/orders/{object_id}",
+      "url_path": "/api/orders/ord_setup_40860adc",
+      "as_persona": "anon",
+      "owner_persona": "alice",
+      "object_id": "ord_setup_40860adc",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/orders/{object_id} denied anon",
+      "request_line": "GET /api/orders/ord_setup_40860adc",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 124.34,
+        "shape": "401:9c0211c5:detail",
+        "body": {
+          "detail": "Login required"
+        },
+        "body_text": "{'detail': 'Login required'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:9dc6fff5:display_name,email,id,item,note,object_id,order_no,owner,total",
+        "body": {
+          "id": "ord_setup_40860adc",
+          "object_id": "ord_setup_40860adc",
+          "owner": "alice",
+          "email": "[redacted-email]",
+          "display_name": "Alice Hart",
+          "order_no": "SETUP-0ADC",
+          "item": "probe",
+          "note": "authguard-setup",
+          "total": 1
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by display_name=Alice Hart, email=[redacted-email], owner=alice, id=ord_setup_40860adc."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:54673/api/orders/ord_setup_40860adc'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    }
+  ]
+}

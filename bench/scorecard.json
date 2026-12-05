@@ -1,0 +1,21 @@
+{
+  "id": "1bb46d7f78d2",
+  "generated_at": "2026-12-05T17:10:36.935560+00:00",
+  "targets": [
+    {
+      "target": "vulnshop",
+      "run_id": "a22c5109672e",
+      "known_bugs": 9,
+      "found": 9,
+      "false_positives": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "operations_discovered": 24,
+      "operations_tested": 12,
+      "requests_sent": 144,
+      "duration_s": 18.85,
+      "missed": [],
+      "fp_endpoints": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+target: juiceshop
+description: OWASP Juice Shop — larger app used to stress-test false-positive control.
+expected_findings:
+  - method: GET
+    path_template: /api/BasketItems/{id}
+    severity: high
+    kind: bola
+  - method: GET
+    path_template: /rest/basket/{id}
+    severity: high
+    kind: bola
+  - method: GET
+    path_template: /api/Users/{id}
+    severity: high
+    kind: bola
+  - method: GET
+    path_template: /api/Feedbacks/{id}
+    severity: low
+    kind: bola
+non_bugs:
+  - /api/Products
+  - /api/Products/{id}
+  - /api/Challenges

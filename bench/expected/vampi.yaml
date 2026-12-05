@@ -1,0 +1,21 @@
+target: vampi
+description: VAmPI — deliberately vulnerable REST API with documented BOLA endpoints.
+expected_findings:
+  - method: GET
+    path_template: /users/v1/{username}
+    severity: high
+    kind: bola
+  - method: GET
+    path_template: /books/v1/{book_title}
+    severity: high
+    kind: bola
+  - method: PUT
+    path_template: /users/v1/{username}/email
+    severity: critical
+    kind: state_changing_bola
+    requires_state_changing: true
+  - method: PUT
+    path_template: /users/v1/{username}/password
+    severity: critical
+    kind: state_changing_bola
+    requires_state_changing: true

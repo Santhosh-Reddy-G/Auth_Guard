@@ -1,0 +1,24 @@
+target: crapi
+description: OWASP crAPI — completely ridiculous API built around BOLA and BFLA.
+expected_findings:
+  - method: GET
+    path_template: /identity/api/v2/vehicle/{vehicleId}/location
+    severity: high
+    kind: bola
+  - method: GET
+    path_template: /workshop/api/shop/orders/{order_id}
+    severity: high
+    kind: bola
+  - method: GET
+    path_template: /community/api/v2/community/posts/{postId}
+    severity: medium
+    kind: bola
+  - method: GET
+    path_template: /workshop/api/mechanic/mechanic_report
+    severity: high
+    kind: bola
+  - method: POST
+    path_template: /identity/api/v2/admin/videos/convert_video
+    severity: critical
+    kind: bfla
+    requires_state_changing: true

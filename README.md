@@ -61,7 +61,7 @@ flowchart TD
 ### 1. One-Command Stack (Docker)
 ```bash
 cp .env.example .env
-docker compose up
+docker compose up --build
 ```
 - **Dashboard:** `http://127.0.0.1:3000` (default password: `changeme`)
 - **Internal API:** `http://127.0.0.1:8000/docs`
@@ -72,9 +72,14 @@ To also launch the OWASP Docker lab targets (VAmPI & Juice Shop):
 docker compose -f docker-compose.yml -f bench/targets/docker-compose.owasp.yml --profile owasp up
 ```
 
-### 2. Local Python + CLI
+### 2. One-Command Stack (Local Python + CLI, No Docker Required)
 ```bash
 pip install -e ".[dev]"
+cd dashboard && npm install && cd ..
+
+# Start VulnShop + FastAPI + Next.js in one terminal
+authguard up
+```
 
 # Run the benchmark against the bundled VulnShop lab
 authguard bench --target vulnshop --export-demo

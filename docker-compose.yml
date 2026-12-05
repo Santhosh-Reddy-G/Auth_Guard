@@ -1,42 +1,65 @@
 services:
   vulnshop:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: santhosh14146/authguard-engine:latest
     command: uvicorn lab.vulnshop.app:app --host 0.0.0.0 --port 8090
     ports:
       - "127.0.0.1:8090:8090"
     environment:
       - ALICE_PASSWORD=${ALICE_PASSWORD:-alice-pass}
       - BOB_PASSWORD=${BOB_PASSWORD:-bob-pass}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   api:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: santhosh14146/authguard-engine:latest
     command: uvicorn api.main:app --host 0.0.0.0 --port 8000
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
-      - vulnshop
+      vulnshop:
+        condition: service_healthy
     environment:
       - VULNSHOP_BASE=http://vulnshop:8090
       - ALICE_PASSWORD=${ALICE_PASSWORD:-alice-pass}
       - BOB_PASSWORD=${BOB_PASSWORD:-bob-pass}
       - DASHBOARD_PASSWORD=${DASHBOARD_PASSWORD:-changeme}
       - DASHBOARD_SECRET=${DASHBOARD_SECRET:-dev-authguard-dashboard-secret}
+      - DASHBOARD_ORIGIN=${DASHBOARD_ORIGIN:-http://127.0.0.1:3000}
       - AUTHGUARD_DB=/data/authguard.db
+      - AUTHGUARD_LLM_BASE_URL=${AUTHGUARD_LLM_BASE_URL:-}
+      - AUTHGUARD_LLM_API_KEY=${AUTHGUARD_LLM_API_KEY:-}
+      - AUTHGUARD_LLM_MODEL=${AUTHGUARD_LLM_MODEL:-gpt-4o-mini}
     volumes:
       - authguard_data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   dashboard:
-    image: node:20-alpine
-    working_dir: /app
-    command: sh -c "npm install && npm run dev"
+    build:
+      context: ./dashboard
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://127.0.0.1:8000}
+    image: santhosh14146/authguard-dashboard:latest
     ports:
       - "127.0.0.1:3000:3000"
     depends_on:
-      - api
+      api:
+        condition: service_healthy
     environment:
-      - NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
-    volumes:
-      - ./dashboard:/app
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://127.0.0.1:8000}
 
 volumes:
   authguard_data:

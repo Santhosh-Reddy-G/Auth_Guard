@@ -3,6 +3,10 @@
 from __future__ import annotations
 
 import asyncio
+import shutil
+import subprocess
+import sys
+import time
 from pathlib import Path
 from typing import Optional
 
@@ -244,6 +248,53 @@ def export_demo(
     bench_data = get_latest_benchmark(db_path=db)
     dest = export_static_demo(runs, bench_data, out_dir)
     console.print(f"[green]Exported {len(runs)} run(s) to[/green] {dest}")
+
+
+@app.command()
+def up(
+    no_lab: bool = typer.Option(False, "--no-lab", help="Skip starting the bundled VulnShop lab."),
+) -> None:
+    """Start VulnShop, the FastAPI service, and the Next.js dashboard in one command."""
+    procs: list[subprocess.Popen] = []
+    try:
+        if not no_lab:
+            procs.append(
+                subprocess.Popen(
+                    [sys.executable, "-m", "uvicorn", "lab.vulnshop.app:app", "--host", "127.0.0.1", "--port", "8090"]
+                )
+            )
+        procs.append(
+            subprocess.Popen(
+                [sys.executable, "-m", "uvicorn", "api.main:app", "--host", "127.0.0.1", "--port", "8000"]
+            )
+        )
+        npm = shutil.which("npm") or "npm"
+        procs.append(
+            subprocess.Popen([npm, "run", "dev"], cwd="dashboard")
+        )
+        console.print(
+            Panel(
+                "Dashboard: [cyan]http://127.0.0.1:3000[/cyan]\n"
+                "API Docs:  [cyan]http://127.0.0.1:8000/docs[/cyan]\n"
+                "VulnShop:  [cyan]http://127.0.0.1:8090[/cyan]\n\n"
+                "[dim]Press Ctrl+C to stop all services.[/dim]",
+                title="AuthGuard Running",
+                border_style="green",
+            )
+        )
+        while all(proc.poll() is None for proc in procs):
+            time.sleep(0.5)
+    except KeyboardInterrupt:
+        console.print("\n[yellow]Stopping AuthGuard services...[/yellow]")
+    finally:
+        for proc in procs:
+            if proc.poll() is None:
+                proc.terminate()
+        for proc in procs:
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
 
 
 if __name__ == "__main__":

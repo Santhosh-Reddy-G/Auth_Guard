@@ -1,0 +1,12 @@
+.git
+.env
+*.db
+*.sqlite
+__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+dashboard/node_modules
+dashboard/.next
+dashboard/out

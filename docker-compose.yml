@@ -30,6 +30,7 @@ services:
     environment:
       - VULNSHOP_BASE=http://vulnshop:8090
       - VAMPI_BASE=http://vampi:5000
+      - JUICESHOP_BASE=http://juiceshop:3000
       - ALICE_PASSWORD=${ALICE_PASSWORD:-alice-pass}
       - BOB_PASSWORD=${BOB_PASSWORD:-bob-pass}
       - DASHBOARD_PASSWORD=${DASHBOARD_PASSWORD:-changeme}

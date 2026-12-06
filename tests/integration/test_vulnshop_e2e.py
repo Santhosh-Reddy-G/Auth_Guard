@@ -54,6 +54,8 @@ def test_e2e_benchmark_against_vulnshop(tmp_path: Path, monkeypatch) -> None:
 def test_api_auth_and_allowlist_enforcement(tmp_path: Path, monkeypatch) -> None:
     db_file = tmp_path / "api_test.db"
     monkeypatch.setenv("AUTHGUARD_DB", str(db_file))
+    monkeypatch.setenv("ALICE_PASSWORD", "alice-pass")
+    monkeypatch.setenv("BOB_PASSWORD", "bob-pass")
     monkeypatch.setenv("DASHBOARD_PASSWORD", "test-pass")
     monkeypatch.setenv("DASHBOARD_SECRET", "test-secret")
 

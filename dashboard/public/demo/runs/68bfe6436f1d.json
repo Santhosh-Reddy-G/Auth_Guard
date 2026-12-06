@@ -1,0 +1,481 @@
+{
+  "id": "68bfe6436f1d",
+  "target": "juiceshop",
+  "base_url": "http://127.0.0.1:3001",
+  "status": "finished",
+  "started_at": "2026-12-06T06:36:30.956987Z",
+  "finished_at": "2026-12-06T06:36:36.555192Z",
+  "attestation": {
+    "statement": "I own this application or I have written permission to test it. AuthGuard may send authorization probes only to this allowlisted host.",
+    "attested_at": "2026-12-06T06:36:30.956987Z",
+    "source": "cli",
+    "target": "juiceshop"
+  },
+  "config_snapshot": {
+    "name": "juiceshop",
+    "base_url": "http://127.0.0.1:3001",
+    "owned": true,
+    "attested_at": null,
+    "rate_limit_rps": 5.0,
+    "request_budget": 400,
+    "sample_size": 2,
+    "request_timeout_s": 10.0,
+    "allow_state_changing": false,
+    "spec_url": null,
+    "har_path": "./bench/targets/juiceshop.har",
+    "probe_path": "/rest/user/whoami",
+    "identity_field": "user.email",
+    "personas": [
+      {
+        "id": "alice",
+        "label": "Alice",
+        "role": "user",
+        "username": "[redacted-email]",
+        "login": {
+          "type": "bearer",
+          "method": "POST",
+          "path": "/rest/user/login",
+          "json_body": {
+            "email": "[redacted-email]",
+            "password": "[redacted]"
+          },
+          "form": null,
+          "token_path": "authentication.token",
+          "header": "Authorization",
+          "prefix": "Bearer ",
+          "cookie_name": "token",
+          "token": "[redacted]",
+          "api_key": "[redacted]"
+        },
+        "allow_cross_read": false
+      },
+      {
+        "id": "bob",
+        "label": "Bob",
+        "role": "user",
+        "username": "[redacted-email]",
+        "login": {
+          "type": "bearer",
+          "method": "POST",
+          "path": "/rest/user/login",
+          "json_body": {
+            "email": "[redacted-email]",
+            "password": "[redacted]"
+          },
+          "form": null,
+          "token_path": "authentication.token",
+          "header": "Authorization",
+          "prefix": "Bearer ",
+          "cookie_name": "token",
+          "token": "[redacted]",
+          "api_key": "[redacted]"
+        },
+        "allow_cross_read": false
+      }
+    ]
+  },
+  "scorecard": {
+    "target": "juiceshop",
+    "operations_discovered": 5,
+    "operations_tested": 1,
+    "operations_skipped_public": 0,
+    "requests_sent": 26,
+    "duration_s": 5.6,
+    "findings_by_severity": {
+      "high": 2
+    },
+    "verdicts": {
+      "vulnerable": 2,
+      "denied": 2
+    },
+    "vulnerable": 2,
+    "denied": 2,
+    "inconclusive": 0,
+    "errors": 0,
+    "known_bugs": 4,
+    "known_found": 1,
+    "false_positives": 0,
+    "recall": 0.25,
+    "precision": 1.0,
+    "budget_exhausted": false
+  },
+  "summary": "2 confirmed broken-access findings (2 high) on juiceshop. 1 operations cross-tested, 0 skipped as public, 2 denied, 0 left inconclusive. 26 requests in 5.6s.",
+  "summary_source": "engine",
+  "error": null,
+  "plan": [
+    {
+      "method": "GET",
+      "path": "/rest/products/search",
+      "host": "http://127.0.0.1:3001",
+      "identifiers": "—"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Challenges",
+      "host": "http://127.0.0.1:3001",
+      "identifiers": "—"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Users/{id}",
+      "host": "http://127.0.0.1:3001",
+      "identifiers": "id"
+    },
+    {
+      "method": "GET",
+      "path": "/rest/basket/{id}",
+      "host": "http://127.0.0.1:3001",
+      "identifiers": "id"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Feedbacks/{id}",
+      "host": "http://127.0.0.1:3001",
+      "identifiers": "id"
+    }
+  ],
+  "findings": [
+    {
+      "id": "3e4cb9cf968a",
+      "test_case_id": "ae47b7df8c47",
+      "method": "GET",
+      "path_template": "/api/Users/{id}",
+      "url_path": "/api/Users/26",
+      "as_persona": "bob",
+      "owner_persona": "alice",
+      "object_id": "26",
+      "verdict": "vulnerable",
+      "severity": "high",
+      "title": "GET /api/Users/{id} returns alice's object to bob",
+      "request_line": "GET /api/Users/26",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 236.83,
+        "shape": "200:a18ce9c8:data,status",
+        "body": {
+          "status": "success",
+          "data": {
+            "id": 26,
+            "username": "",
+            "email": "[redacted-email]",
+            "role": "customer",
+            "deluxeToken": "",
+            "lastLoginIp": "0.0.0.0",
+            "profileImage": "/assets/public/images/uploads/default.svg",
+            "isActive": true,
+            "createdAt": "2026-12-06T06:33:05.935Z",
+            "updatedAt": "2026-12-06T06:33:05.935Z",
+            "deletedAt": null
+          }
+        },
+        "body_text": "{'status': 'success', 'data': {'id': 26, 'username': '', 'email': '[redacted-email]', 'role': 'customer', 'deluxeToken': '', 'lastLoginIp': '0.0.0.0', 'profileImage': '/assets/public/images/uploads/default.svg', 'isActive': True, 'createdAt': '2026-12-06T06:33:05.935Z', 'updatedAt': '2026-12-06T06:33:05.935Z', 'deletedAt': None}}",
+        "content_type": "application/json; charset=utf-8",
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:a18ce9c8:data,status",
+        "body": {
+          "status": "success",
+          "data": {
+            "id": 26,
+            "username": "",
+            "email": "[redacted-email]",
+            "role": "customer",
+            "deluxeToken": "",
+            "lastLoginIp": "0.0.0.0",
+            "profileImage": "/assets/public/images/uploads/default.svg",
+            "isActive": true,
+            "createdAt": "2026-12-06T06:33:05.935Z",
+            "updatedAt": "2026-12-06T06:33:05.935Z",
+            "deletedAt": null
+          }
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "email": "[redacted-email]"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by email=[redacted-email], id=26."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: email."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:3001/api/Users/26' -H \"Authorization: Bearer $BOB_TOKEN\"",
+      "writeup": "Persona bob sent GET /api/Users/{id} aimed at an object owned by alice (26). The server answered HTTP 200 and the body contained the owner's own data: email = [redacted-email]. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "df97dd325d4d",
+      "test_case_id": "9b626293342b",
+      "method": "GET",
+      "path_template": "/api/Users/{id}",
+      "url_path": "/api/Users/26",
+      "as_persona": "anon",
+      "owner_persona": "alice",
+      "object_id": "26",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/Users/{id} denied anon",
+      "request_line": "GET /api/Users/26",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 194.28,
+        "shape": "401:ca00fccf:error",
+        "body": {
+          "error": {
+            "message": "No Authorization header was found",
+            "name": "UnauthorizedError",
+            "code": "credentials_required",
+            "status": 401,
+            "inner": {
+              "message": "No Authorization header was found"
+            }
+          }
+        },
+        "body_text": "{'error': {'message': 'No Authorization header was found', 'name': 'UnauthorizedError', 'code': 'credentials_required', 'status': 401, 'inner': {'message': 'No Authorization header was found'}}}",
+        "content_type": "application/json; charset=utf-8",
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:a18ce9c8:data,status",
+        "body": {
+          "status": "success",
+          "data": {
+            "id": 26,
+            "username": "",
+            "email": "[redacted-email]",
+            "role": "customer",
+            "deluxeToken": "",
+            "lastLoginIp": "0.0.0.0",
+            "profileImage": "/assets/public/images/uploads/default.svg",
+            "isActive": true,
+            "createdAt": "2026-12-06T06:33:05.935Z",
+            "updatedAt": "2026-12-06T06:33:05.935Z",
+            "deletedAt": null
+          }
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by email=[redacted-email], id=26."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:3001/api/Users/26'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "7f11b9d518f9",
+      "test_case_id": "4da7caf7e24b",
+      "method": "GET",
+      "path_template": "/api/Users/{id}",
+      "url_path": "/api/Users/27",
+      "as_persona": "alice",
+      "owner_persona": "bob",
+      "object_id": "27",
+      "verdict": "vulnerable",
+      "severity": "high",
+      "title": "GET /api/Users/{id} returns bob's object to alice",
+      "request_line": "GET /api/Users/27",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 226.76,
+        "shape": "200:a18ce9c8:data,status",
+        "body": {
+          "status": "success",
+          "data": {
+            "id": 27,
+            "username": "",
+            "email": "[redacted-email]",
+            "role": "customer",
+            "deluxeToken": "",
+            "lastLoginIp": "0.0.0.0",
+            "profileImage": "/assets/public/images/uploads/default.svg",
+            "isActive": true,
+            "createdAt": "2026-12-06T06:33:06.315Z",
+            "updatedAt": "2026-12-06T06:33:06.315Z",
+            "deletedAt": null
+          }
+        },
+        "body_text": "{'status': 'success', 'data': {'id': 27, 'username': '', 'email': '[redacted-email]', 'role': 'customer', 'deluxeToken': '', 'lastLoginIp': '0.0.0.0', 'profileImage': '/assets/public/images/uploads/default.svg', 'isActive': True, 'createdAt': '2026-12-06T06:33:06.315Z', 'updatedAt': '2026-12-06T06:33:06.315Z', 'deletedAt': None}}",
+        "content_type": "application/json; charset=utf-8",
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:a18ce9c8:data,status",
+        "body": {
+          "status": "success",
+          "data": {
+            "id": 27,
+            "username": "",
+            "email": "[redacted-email]",
+            "role": "customer",
+            "deluxeToken": "",
+            "lastLoginIp": "0.0.0.0",
+            "profileImage": "/assets/public/images/uploads/default.svg",
+            "isActive": true,
+            "createdAt": "2026-12-06T06:33:06.315Z",
+            "updatedAt": "2026-12-06T06:33:06.315Z",
+            "deletedAt": null
+          }
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "email": "[redacted-email]"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by email=[redacted-email], id=27."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: email."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:3001/api/Users/27' -H \"Authorization: Bearer $ALICE_TOKEN\"",
+      "writeup": "Persona alice sent GET /api/Users/{id} aimed at an object owned by bob (27). The server answered HTTP 200 and the body contained the owner's own data: email = [redacted-email]. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "f9ec71c7365a",
+      "test_case_id": "545ff164bc05",
+      "method": "GET",
+      "path_template": "/api/Users/{id}",
+      "url_path": "/api/Users/27",
+      "as_persona": "anon",
+      "owner_persona": "bob",
+      "object_id": "27",
+      "verdict": "denied",
+      "severity": null,
+      "title": "GET /api/Users/{id} denied anon",
+      "request_line": "GET /api/Users/27",
+      "response_summary": {
+        "status": 401,
+        "duration_ms": 181.84,
+        "shape": "401:ca00fccf:error",
+        "body": {
+          "error": {
+            "message": "No Authorization header was found",
+            "name": "UnauthorizedError",
+            "code": "credentials_required",
+            "status": 401,
+            "inner": {
+              "message": "No Authorization header was found"
+            }
+          }
+        },
+        "body_text": "{'error': {'message': 'No Authorization header was found', 'name': 'UnauthorizedError', 'code': 'credentials_required', 'status': 401, 'inner': {'message': 'No Authorization header was found'}}}",
+        "content_type": "application/json; charset=utf-8",
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:a18ce9c8:data,status",
+        "body": {
+          "status": "success",
+          "data": {
+            "id": 27,
+            "username": "",
+            "email": "[redacted-email]",
+            "role": "customer",
+            "deluxeToken": "",
+            "lastLoginIp": "0.0.0.0",
+            "profileImage": "/assets/public/images/uploads/default.svg",
+            "isActive": true,
+            "createdAt": "2026-12-06T06:33:06.315Z",
+            "updatedAt": "2026-12-06T06:33:06.315Z",
+            "deletedAt": null
+          }
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {},
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [401, 404], 2 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by email=[redacted-email], id=27."
+        },
+        {
+          "signal": "deny_match",
+          "detail": "Response status 401 matches the deny fingerprint and no owner field leaked."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:3001/api/Users/27'",
+      "writeup": "",
+      "remediation": "",
+      "writeup_source": "engine"
+    }
+  ]
+}

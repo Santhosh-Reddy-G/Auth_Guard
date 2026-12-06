@@ -36,6 +36,7 @@ class LoginRecipe(BaseModel):
     token_path: str = "token"
     header: str = "Authorization"
     prefix: str = "Bearer "
+    cookie_name: str | None = None
     token: str | None = None
     api_key: str | None = None
 

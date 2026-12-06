@@ -1,0 +1,427 @@
+{
+  "id": "98a3ce953c99",
+  "target": "vampi",
+  "base_url": "http://127.0.0.1:5000",
+  "status": "finished",
+  "started_at": "2026-12-06T06:36:23.892878Z",
+  "finished_at": "2026-12-06T06:36:30.629655Z",
+  "attestation": {
+    "statement": "I own this application or I have written permission to test it. AuthGuard may send authorization probes only to this allowlisted host.",
+    "attested_at": "2026-12-06T06:36:23.892878Z",
+    "source": "cli",
+    "target": "vampi"
+  },
+  "config_snapshot": {
+    "name": "vampi",
+    "base_url": "http://127.0.0.1:5000",
+    "owned": true,
+    "attested_at": null,
+    "rate_limit_rps": 5.0,
+    "request_budget": 400,
+    "sample_size": 2,
+    "request_timeout_s": 10.0,
+    "allow_state_changing": false,
+    "spec_url": "http://127.0.0.1:5000/openapi.json",
+    "har_path": null,
+    "probe_path": "/me",
+    "identity_field": "data.username",
+    "personas": [
+      {
+        "id": "alice",
+        "label": "Alice",
+        "role": "user",
+        "username": "alice",
+        "login": {
+          "type": "bearer",
+          "method": "POST",
+          "path": "/users/v1/login",
+          "json_body": {
+            "username": "alice",
+            "password": "[redacted]"
+          },
+          "form": null,
+          "token_path": "auth_token",
+          "header": "Authorization",
+          "prefix": "Bearer ",
+          "cookie_name": null,
+          "token": "[redacted]",
+          "api_key": "[redacted]"
+        },
+        "allow_cross_read": false
+      },
+      {
+        "id": "bob",
+        "label": "Bob",
+        "role": "user",
+        "username": "bob",
+        "login": {
+          "type": "bearer",
+          "method": "POST",
+          "path": "/users/v1/login",
+          "json_body": {
+            "username": "bob",
+            "password": "[redacted]"
+          },
+          "form": null,
+          "token_path": "auth_token",
+          "header": "Authorization",
+          "prefix": "Bearer ",
+          "cookie_name": null,
+          "token": "[redacted]",
+          "api_key": "[redacted]"
+        },
+        "allow_cross_read": false
+      }
+    ]
+  },
+  "scorecard": {
+    "target": "vampi",
+    "operations_discovered": 11,
+    "operations_tested": 1,
+    "operations_skipped_public": 1,
+    "requests_sent": 31,
+    "duration_s": 6.74,
+    "findings_by_severity": {
+      "high": 2,
+      "medium": 2
+    },
+    "verdicts": {
+      "vulnerable": 4
+    },
+    "vulnerable": 4,
+    "denied": 0,
+    "inconclusive": 0,
+    "errors": 0,
+    "known_bugs": 2,
+    "known_found": 1,
+    "false_positives": 0,
+    "recall": 0.5,
+    "precision": 1.0,
+    "budget_exhausted": false
+  },
+  "summary": "4 confirmed broken-access findings (2 high, 2 medium) on vampi. 1 operations cross-tested, 1 skipped as public, 0 denied, 0 left inconclusive. 31 requests in 6.7s.",
+  "summary_source": "engine",
+  "error": null,
+  "plan": [
+    {
+      "method": "GET",
+      "path": "/",
+      "host": "http://127.0.0.1:5000",
+      "identifiers": "—"
+    },
+    {
+      "method": "GET",
+      "path": "/books/v1",
+      "host": "http://127.0.0.1:5000",
+      "identifiers": "—"
+    },
+    {
+      "method": "GET",
+      "path": "/books/v1/{book_title}",
+      "host": "http://127.0.0.1:5000",
+      "identifiers": "book_title"
+    },
+    {
+      "method": "GET",
+      "path": "/me",
+      "host": "http://127.0.0.1:5000",
+      "identifiers": "—"
+    },
+    {
+      "method": "GET",
+      "path": "/users/v1",
+      "host": "http://127.0.0.1:5000",
+      "identifiers": "—"
+    },
+    {
+      "method": "GET",
+      "path": "/users/v1/_debug",
+      "host": "http://127.0.0.1:5000",
+      "identifiers": "—"
+    },
+    {
+      "method": "GET",
+      "path": "/users/v1/{username}",
+      "host": "http://127.0.0.1:5000",
+      "identifiers": "username"
+    }
+  ],
+  "findings": [
+    {
+      "id": "a57d474170e2",
+      "test_case_id": "ebd9a697bf26",
+      "method": "GET",
+      "path_template": "/users/v1/{username}",
+      "url_path": "/users/v1/alice",
+      "as_persona": "bob",
+      "owner_persona": "alice",
+      "object_id": "alice",
+      "verdict": "vulnerable",
+      "severity": "high",
+      "title": "GET /users/v1/{username} returns alice's object to bob",
+      "request_line": "GET /users/v1/alice",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 171.87,
+        "shape": "200:f36a25fd:email,username",
+        "body": {
+          "username": "alice",
+          "email": "[redacted-email]"
+        },
+        "body_text": "{'username': 'alice', 'email': '[redacted-email]'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:f36a25fd:email,username",
+        "body": {
+          "username": "alice",
+          "email": "[redacted-email]"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "email": "[redacted-email]"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [404], 1 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by email=[redacted-email], username=alice."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: email."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:5000/users/v1/alice' -H \"Authorization: Bearer $BOB_TOKEN\"",
+      "writeup": "Persona bob sent GET /users/v1/{username} aimed at an object owned by alice (alice). The server answered HTTP 200 and the body contained the owner's own data: email = [redacted-email]. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "cab1dccb7145",
+      "test_case_id": "fc9289b4fc37",
+      "method": "GET",
+      "path_template": "/users/v1/{username}",
+      "url_path": "/users/v1/alice",
+      "as_persona": "anon",
+      "owner_persona": "alice",
+      "object_id": "alice",
+      "verdict": "vulnerable",
+      "severity": "medium",
+      "title": "GET /users/v1/{username} returns alice's object to an anonymous caller",
+      "request_line": "GET /users/v1/alice",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 186.87,
+        "shape": "200:f36a25fd:email,username",
+        "body": {
+          "username": "alice",
+          "email": "[redacted-email]"
+        },
+        "body_text": "{'username': 'alice', 'email': '[redacted-email]'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:f36a25fd:email,username",
+        "body": {
+          "username": "alice",
+          "email": "[redacted-email]"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "email": "[redacted-email]"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [404], 1 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by email=[redacted-email], username=alice."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: email."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:5000/users/v1/alice'",
+      "writeup": "An anonymous caller sent GET /users/v1/{username} aimed at an object owned by alice (alice). The server answered HTTP 200 and the body contained the owner's own data: email = [redacted-email]. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "26d7650c3eb7",
+      "test_case_id": "8df50cc7c277",
+      "method": "GET",
+      "path_template": "/users/v1/{username}",
+      "url_path": "/users/v1/bob",
+      "as_persona": "alice",
+      "owner_persona": "bob",
+      "object_id": "bob",
+      "verdict": "vulnerable",
+      "severity": "high",
+      "title": "GET /users/v1/{username} returns bob's object to alice",
+      "request_line": "GET /users/v1/bob",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 235.47,
+        "shape": "200:f36a25fd:email,username",
+        "body": {
+          "username": "bob",
+          "email": "[redacted-email]"
+        },
+        "body_text": "{'username': 'bob', 'email': '[redacted-email]'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:f36a25fd:email,username",
+        "body": {
+          "username": "bob",
+          "email": "[redacted-email]"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "email": "[redacted-email]"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [404], 1 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by email=[redacted-email], username=bob."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: email."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:5000/users/v1/bob' -H \"Authorization: Bearer $ALICE_TOKEN\"",
+      "writeup": "Persona alice sent GET /users/v1/{username} aimed at an object owned by bob (bob). The server answered HTTP 200 and the body contained the owner's own data: email = [redacted-email]. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    },
+    {
+      "id": "c3e7e76e337b",
+      "test_case_id": "bb96d59475bf",
+      "method": "GET",
+      "path_template": "/users/v1/{username}",
+      "url_path": "/users/v1/bob",
+      "as_persona": "anon",
+      "owner_persona": "bob",
+      "object_id": "bob",
+      "verdict": "vulnerable",
+      "severity": "medium",
+      "title": "GET /users/v1/{username} returns bob's object to an anonymous caller",
+      "request_line": "GET /users/v1/bob",
+      "response_summary": {
+        "status": 200,
+        "duration_ms": 172.61,
+        "shape": "200:f36a25fd:email,username",
+        "body": {
+          "username": "bob",
+          "email": "[redacted-email]"
+        },
+        "body_text": "{'username': 'bob', 'email': '[redacted-email]'}",
+        "content_type": "application/json",
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "owner_summary": {
+        "status": 200,
+        "duration_ms": 0.0,
+        "shape": "200:f36a25fd:email,username",
+        "body": {
+          "username": "bob",
+          "email": "[redacted-email]"
+        },
+        "body_text": "",
+        "content_type": "application/json",
+        "headers": {}
+      },
+      "leaked_fields": {
+        "email": "[redacted-email]"
+      },
+      "evidence": [
+        {
+          "signal": "deny_fingerprint",
+          "detail": "Correctly-denied baseline for this operation: statuses [404], 1 body shape(s)."
+        },
+        {
+          "signal": "owner_baseline",
+          "detail": "Owner's authorised object is identified by email=[redacted-email], username=bob."
+        },
+        {
+          "signal": "content_match",
+          "detail": "The cross-test response carried the owner's distinctive fields: email."
+        },
+        {
+          "signal": "not_attacker_data",
+          "detail": "Those values are not the attacker's own baseline."
+        },
+        {
+          "signal": "retest",
+          "detail": "A second request reproduced the same leak."
+        }
+      ],
+      "repro_curl": "curl -sS -X GET 'http://127.0.0.1:5000/users/v1/bob'",
+      "writeup": "An anonymous caller sent GET /users/v1/{username} aimed at an object owned by bob (bob). The server answered HTTP 200 and the body contained the owner's own data: email = [redacted-email]. During setup the same operation, given a nonexistent id and given no session, produced a deny fingerprint. This response matched neither that fingerprint nor the attacker's own record. The server treated the identifier as authority to read the object.",
+      "remediation": "Check ownership in the handler that loads the object. Compare the record's owner to the authenticated principal, and on failure return the same status and body shape you already use for a missing id — without the record. Cover it with a test that logs in as a second user and requests the first user's id.",
+      "writeup_source": "engine"
+    }
+  ]
+}

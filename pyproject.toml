@@ -33,7 +33,7 @@ dev = [
 authguard = "authguard.cli:app"
 
 [tool.setuptools.packages.find]
-include = ["authguard*", "api*", "lab*"]
+include = ["authguard*", "api*", "lab*", "bench*"]
 
 [tool.ruff]
 line-length = 100
@@ -45,6 +45,7 @@ ignore = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-q"
 
 [tool.mypy]

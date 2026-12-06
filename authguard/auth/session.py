@@ -88,6 +88,8 @@ class PersonaSession:
                 )
             self.token = token
             self.client.headers[recipe.header] = f"{recipe.prefix}{token}"
+            if recipe.cookie_name:
+                self.client.cookies.set(recipe.cookie_name, token)
         # cookie sessions: httpx stored Set-Cookie on this client alone.
 
     async def probe(self) -> httpx.Response:

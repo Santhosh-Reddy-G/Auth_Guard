@@ -24,10 +24,16 @@ jobs:
           mypy authguard api lab
 
       - name: Run unit, safety, and integration tests
-        run: pytest
+        env:
+          ALICE_PASSWORD: alice-pass
+          BOB_PASSWORD: bob-pass
+        run: python -m pytest -o addopts="" -v
 
       - name: Run benchmark against VulnShop and regenerate scorecard
-        run: authguard bench --target vulnshop --output bench/scorecard.json --export-demo
+        env:
+          ALICE_PASSWORD: alice-pass
+          BOB_PASSWORD: bob-pass
+        run: python -m authguard.cli bench --target vulnshop --output bench/scorecard.json --export-demo
 
       - name: Upload scorecard artifact
         uses: actions/upload-artifact@v4

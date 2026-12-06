@@ -82,6 +82,43 @@ targets:
             username: bob
             password: ${BOB_PASSWORD}
           token_path: auth_token
+
+  - name: juiceshop
+    base_url: ${JUICESHOP_BASE:-http://127.0.0.1:3001}
+    owned: true
+    rate_limit_rps: 5
+    request_budget: 400
+    allow_state_changing: false
+    har_path: ./bench/targets/juiceshop.har
+    probe_path: /rest/user/whoami
+    identity_field: user.email
+    personas:
+      - id: alice
+        label: Alice
+        role: user
+        username: alice@juice-sh.op
+        login:
+          type: bearer
+          method: POST
+          path: /rest/user/login
+          json:
+            email: alice@juice-sh.op
+            password: ${ALICE_PASSWORD}
+          token_path: authentication.token
+          cookie_name: token
+      - id: bob
+        label: Bob
+        role: user
+        username: bob@juice-sh.op
+        login:
+          type: bearer
+          method: POST
+          path: /rest/user/login
+          json:
+            email: bob@juice-sh.op
+            password: ${BOB_PASSWORD}
+          token_path: authentication.token
+          cookie_name: token
   #
   # Pre-supplied token escape hatch (OAuth, MFA, bot protection):
   # login:

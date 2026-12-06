@@ -13,15 +13,15 @@ Benchmarked against the bundled `VulnShop` practice API (with ground-truth fixtu
 
 | Target | Known AC Bugs | Found | False Positives | Recall | Precision | Ops Tested | Time |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **VulnShop** | 9 | **9** | **0** | **100%** | **100%** | 12 | 18.85s |
-| **VAmPI** *(Docker profile)* | 4 | — | — | — | — | — | — |
+| **VulnShop** | 9 | **9** | **0** | **100%** | **100%** | 12 | 18.95s |
+| **VAmPI** *(Docker profile)* | 2 *(GET)* | **1** | **0** | **50%** | **100%** | 1 | 6.74s |
+| **OWASP Juice Shop** *(Docker profile)* | 4 | **1** | **0** | **25%** | **100%** | 1 | 5.60s |
 | **crAPI** *(Docker profile)* | 5 | — | — | — | — | — | — |
-| **OWASP Juice Shop** *(Docker profile)* | 4 | — | — | — | — | — | — |
 
 Regenerate the scorecard and static demo bundle anytime:
 
 ```bash
-authguard bench --target vulnshop --output bench/scorecard.json --export-demo
+authguard bench --target all --output bench/scorecard.json --export-demo
 ```
 
 ---

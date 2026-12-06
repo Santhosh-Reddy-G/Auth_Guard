@@ -138,6 +138,8 @@ async def run_benchmark(
     for name in ("vampi", "crapi", "juiceshop"):
         if target_filter in {name, "all"} and name in targets:
             target_cfg = targets[name]
+            if target_filter == "all" and not _is_reachable(target_cfg.base_url):
+                continue
             run = await _exec_target(target_cfg, state_changing=target_cfg.allow_state_changing)
             expected = load_expected(name)
             results.append(score_run(run, expected, state_changing=target_cfg.allow_state_changing))
@@ -149,6 +151,16 @@ async def run_benchmark(
         "targets": results,
     }
     return payload, runs
+
+
+def _is_reachable(base_url: str) -> bool:
+    import httpx
+
+    try:
+        httpx.get(base_url, timeout=2.0, follow_redirects=False)
+        return True
+    except Exception:
+        return False
 
 
 async def _exec_target(target_cfg, *, state_changing: bool) -> RunRecord:

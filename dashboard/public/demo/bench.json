@@ -1,10 +1,10 @@
 {
-  "id": "1bb46d7f78d2",
-  "generated_at": "2026-12-05T17:10:36.935560+00:00",
+  "id": "86264ebfa293",
+  "generated_at": "2026-12-06T06:36:36.559555+00:00",
   "targets": [
     {
       "target": "vulnshop",
-      "run_id": "a22c5109672e",
+      "run_id": "40518f3bde17",
       "known_bugs": 9,
       "found": 9,
       "false_positives": 0,
@@ -13,8 +13,44 @@
       "operations_discovered": 24,
       "operations_tested": 12,
       "requests_sent": 144,
-      "duration_s": 18.85,
+      "duration_s": 18.95,
       "missed": [],
+      "fp_endpoints": []
+    },
+    {
+      "target": "vampi",
+      "run_id": "98a3ce953c99",
+      "known_bugs": 2,
+      "found": 1,
+      "false_positives": 0,
+      "recall": 0.5,
+      "precision": 1.0,
+      "operations_discovered": 11,
+      "operations_tested": 1,
+      "requests_sent": 31,
+      "duration_s": 6.74,
+      "missed": [
+        "GET /books/v1/{book_title}"
+      ],
+      "fp_endpoints": []
+    },
+    {
+      "target": "juiceshop",
+      "run_id": "68bfe6436f1d",
+      "known_bugs": 4,
+      "found": 1,
+      "false_positives": 0,
+      "recall": 0.25,
+      "precision": 1.0,
+      "operations_discovered": 5,
+      "operations_tested": 1,
+      "requests_sent": 26,
+      "duration_s": 5.6,
+      "missed": [
+        "GET /api/BasketItems/{id}",
+        "GET /api/Feedbacks/{id}",
+        "GET /rest/basket/{id}"
+      ],
       "fp_endpoints": []
     }
   ]

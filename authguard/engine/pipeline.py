@@ -365,10 +365,13 @@ async def _seed(
     for persona in live_personas:
         response = await sessions[persona.id].probe()
         payload = _json(response) or {}
-        if isinstance(payload, dict) and isinstance(payload.get("data"), dict):
-            merged = dict(payload)
-            merged.update(payload["data"])
-            payload = merged
+        if isinstance(payload, dict):
+            for nested_key in ("data", "user"):
+                if isinstance(payload.get(nested_key), dict):
+                    merged = dict(payload)
+                    merged.update(payload[nested_key])
+                    payload = merged
+                    break
         me[persona.id] = payload
 
     owned: list[OwnedObject] = []

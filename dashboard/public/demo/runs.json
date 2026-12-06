@@ -1,15 +1,15 @@
 [
   {
-    "id": "a22c5109672e",
+    "id": "40518f3bde17",
     "target": "vulnshop",
-    "base_url": "http://127.0.0.1:54673",
+    "base_url": "http://127.0.0.1:59942",
     "status": "finished",
-    "started_at": "2026-12-05T17:10:17.907482+00:00",
-    "finished_at": "2026-12-05T17:10:36.761138+00:00",
+    "started_at": "2026-12-06T06:36:04.401167+00:00",
+    "finished_at": "2026-12-06T06:36:23.358080+00:00",
     "operations_discovered": 24,
     "operations_tested": 12,
     "requests_sent": 144,
-    "duration_s": 18.85,
+    "duration_s": 18.95,
     "vulnerable": 20,
     "denied": 24,
     "inconclusive": 4,
@@ -20,5 +20,46 @@
       "critical": 3
     },
     "summary": "20 confirmed broken-access findings (3 critical, 15 high, 2 medium) on vulnshop. 12 operations cross-tested, 1 skipped as public, 24 denied, 4 left inconclusive. 144 requests in 18.9s."
+  },
+  {
+    "id": "98a3ce953c99",
+    "target": "vampi",
+    "base_url": "http://127.0.0.1:5000",
+    "status": "finished",
+    "started_at": "2026-12-06T06:36:23.892878+00:00",
+    "finished_at": "2026-12-06T06:36:30.629655+00:00",
+    "operations_discovered": 11,
+    "operations_tested": 1,
+    "requests_sent": 31,
+    "duration_s": 6.74,
+    "vulnerable": 4,
+    "denied": 0,
+    "inconclusive": 0,
+    "errors": 0,
+    "findings_by_severity": {
+      "high": 2,
+      "medium": 2
+    },
+    "summary": "4 confirmed broken-access findings (2 high, 2 medium) on vampi. 1 operations cross-tested, 1 skipped as public, 0 denied, 0 left inconclusive. 31 requests in 6.7s."
+  },
+  {
+    "id": "68bfe6436f1d",
+    "target": "juiceshop",
+    "base_url": "http://127.0.0.1:3001",
+    "status": "finished",
+    "started_at": "2026-12-06T06:36:30.956987+00:00",
+    "finished_at": "2026-12-06T06:36:36.555192+00:00",
+    "operations_discovered": 5,
+    "operations_tested": 1,
+    "requests_sent": 26,
+    "duration_s": 5.6,
+    "vulnerable": 2,
+    "denied": 2,
+    "inconclusive": 0,
+    "errors": 0,
+    "findings_by_severity": {
+      "high": 2
+    },
+    "summary": "2 confirmed broken-access findings (2 high) on juiceshop. 1 operations cross-tested, 0 skipped as public, 2 denied, 0 left inconclusive. 26 requests in 5.6s."
   }
 ]

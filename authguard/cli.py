@@ -251,6 +251,91 @@ def export_demo(
 
 
 @app.command()
+def targets(
+    targets_file: Optional[Path] = typer.Option(None, "--targets", help="Path to targets.yaml."),
+) -> None:
+    """List all allowlisted targets configured in targets.yaml."""
+    _, loaded = load_targets(targets_file)
+    table = Table(title="Allowlisted Targets")
+    table.add_column("Name", style="cyan")
+    table.add_column("Base URL", style="white")
+    table.add_column("Owned", justify="center")
+    table.add_column("State-Changing", justify="center")
+    table.add_column("Personas")
+    for t in loaded.values():
+        table.add_row(
+            t.name,
+            t.base_url,
+            "yes" if t.owned else "no",
+            "yes" if t.allow_state_changing else "no",
+            ", ".join(p.id for p in t.personas),
+        )
+    console.print(table)
+
+
+@app.command("add-target")
+def add_target(
+    name: str = typer.Argument(..., help="Short target name (e.g. myapi)."),
+    base_url: str = typer.Option(..., "--url", help="Base URL (e.g. http://127.0.0.1:4000)."),
+    spec_url: Optional[str] = typer.Option(None, "--spec", help="OpenAPI spec URL or file path."),
+    har_path: Optional[str] = typer.Option(None, "--har", help="HAR file path if no OpenAPI spec."),
+    probe_path: str = typer.Option("/api/me", "--probe", help="Authenticated identity probe path."),
+    login_path: str = typer.Option("/api/login", "--login-path", help="Bearer login POST path."),
+    targets_file: Path = typer.Option(Path("targets.yaml"), "--targets", help="Path to targets.yaml."),
+) -> None:
+    """Append a new allowlisted target skeleton to targets.yaml."""
+    import yaml
+
+    raw = yaml.safe_load(targets_file.read_text(encoding="utf-8")) or {}
+    existing = [t.get("name") for t in (raw.get("targets") or []) if isinstance(t, dict)]
+    if name in existing:
+        console.print(f"[red]Target '{name}' already exists in {targets_file}.[/red]")
+        raise typer.Exit(code=1)
+
+    spec_line = f"    spec_url: {spec_url}\n" if spec_url else (
+        f"    har_path: {har_path}\n" if har_path else f"    spec_url: {base_url.rstrip('/')}/openapi.json\n"
+    )
+    block = (
+        f"\n  - name: {name}\n"
+        f"    base_url: {base_url.rstrip('/')}\n"
+        f"    owned: true\n"
+        f"    rate_limit_rps: 5\n"
+        f"    request_budget: 400\n"
+        f"    allow_state_changing: false\n"
+        f"{spec_line}"
+        f"    probe_path: {probe_path}\n"
+        f"    identity_field: username\n"
+        f"    personas:\n"
+        f"      - id: alice\n"
+        f"        label: Alice\n"
+        f"        role: user\n"
+        f"        username: alice\n"
+        f"        login:\n"
+        f"          type: bearer\n"
+        f"          method: POST\n"
+        f"          path: {login_path}\n"
+        f"          json:\n"
+        f"            username: alice\n"
+        f"            password: ${{ALICE_PASSWORD}}\n"
+        f"          token_path: token\n"
+        f"      - id: bob\n"
+        f"        label: Bob\n"
+        f"        role: user\n"
+        f"        username: bob\n"
+        f"        login:\n"
+        f"          type: bearer\n"
+        f"          method: POST\n"
+        f"          path: {login_path}\n"
+        f"          json:\n"
+        f"            username: bob\n"
+        f"            password: ${{BOB_PASSWORD}}\n"
+        f"          token_path: token\n"
+    )
+    targets_file.write_text(targets_file.read_text(encoding="utf-8") + block, encoding="utf-8")
+    console.print(f"[green]Added target '{name}' to {targets_file}.[/green]")
+
+
+@app.command()
 def up(
     no_lab: bool = typer.Option(False, "--no-lab", help="Skip starting the bundled VulnShop lab."),
 ) -> None:

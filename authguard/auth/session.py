@@ -112,7 +112,7 @@ class PersonaSession:
             body = response.json()
         except Exception as exc:
             raise AuthError(f"{self.persona.label} probe was not JSON.") from exc
-        observed = body.get(self.target.identity_field) if isinstance(body, dict) else None
+        observed = _dig(body, self.target.identity_field) if isinstance(body, dict) else None
         if str(observed) != str(expected):
             raise AuthError(
                 f"Identity invariant failed for {self.persona.label}: "

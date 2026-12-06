@@ -7,7 +7,7 @@ from typing import Any
 
 from authguard.models import Operation, Param
 
-_SKIP_PREFIXES = ("/docs", "/redoc", "/openapi", "/health", "/favicon")
+_SKIP_PREFIXES = ("/docs", "/redoc", "/openapi", "/health", "/favicon", "/createdb")
 _AUTH_FRAGMENTS = ("/login", "/register", "/token", "/logout", "/signin")
 _ID_PARAM = re.compile(
     r"(id|uuid|guid|email|username|user|account|order|invoice|receipt|message|"

@@ -46,43 +46,42 @@ targets:
             password: ${BOB_PASSWORD}
           token_path: token
 
-  # OWASP lab targets. Start them with: docker compose --profile owasp up
-  # Uncomment a block only when that app is running on your machine.
-  #
-  # - name: vampi
-  #   base_url: http://127.0.0.1:5000
-  #   owned: true
-  #   rate_limit_rps: 5
-  #   request_budget: 400
-  #   allow_state_changing: true
-  #   spec_url: http://127.0.0.1:5000/openapi.json
-  #   probe_path: /me
-  #   identity_field: username
-  #   personas:
-  #     - id: alice
-  #       label: Alice
-  #       role: user
-  #       username: alice
-  #       login:
-  #         type: bearer
-  #         method: POST
-  #         path: /users/v1/login
-  #         json:
-  #           username: alice
-  #           password: ${ALICE_PASSWORD}
-  #         token_path: token
-  #     - id: bob
-  #       label: Bob
-  #       role: user
-  #       username: bob
-  #       login:
-  #         type: bearer
-  #         method: POST
-  #         path: /users/v1/login
-  #         json:
-  #           username: bob
-  #           password: ${BOB_PASSWORD}
-  #         token_path: token
+  # OWASP lab targets. Start them with:
+  # docker compose -f docker-compose.yml -f bench/targets/docker-compose.owasp.yml --profile owasp up -d
+  - name: vampi
+    base_url: ${VAMPI_BASE:-http://127.0.0.1:5000}
+    owned: true
+    rate_limit_rps: 5
+    request_budget: 400
+    allow_state_changing: false
+    spec_url: ${VAMPI_BASE:-http://127.0.0.1:5000}/openapi.json
+    probe_path: /me
+    identity_field: data.username
+    personas:
+      - id: alice
+        label: Alice
+        role: user
+        username: alice
+        login:
+          type: bearer
+          method: POST
+          path: /users/v1/login
+          json:
+            username: alice
+            password: ${ALICE_PASSWORD}
+          token_path: auth_token
+      - id: bob
+        label: Bob
+        role: user
+        username: bob
+        login:
+          type: bearer
+          method: POST
+          path: /users/v1/login
+          json:
+            username: bob
+            password: ${BOB_PASSWORD}
+          token_path: auth_token
   #
   # Pre-supplied token escape hatch (OAuth, MFA, bot protection):
   # login:

@@ -364,7 +364,12 @@ async def _seed(
     me: dict[str, Any] = {}
     for persona in live_personas:
         response = await sessions[persona.id].probe()
-        me[persona.id] = _json(response) or {}
+        payload = _json(response) or {}
+        if isinstance(payload, dict) and isinstance(payload.get("data"), dict):
+            merged = dict(payload)
+            merged.update(payload["data"])
+            payload = merged
+        me[persona.id] = payload
 
     owned: list[OwnedObject] = []
     skipped: list[Operation] = []
@@ -390,8 +395,13 @@ async def _seed(
         id_sets = [frozenset(item_["object_id"] for item_ in bounds) for bounds in per_persona.values()]
         nonempty = [ids for ids in id_sets if ids]
         if len(nonempty) >= 2 and len(set(nonempty)) == 1:
-            skipped.append(item)
-            continue
+            me_bounds = {p.id: bind_record(item, me.get(p.id) or {}) for p in live_personas}
+            me_ids = {b["object_id"] for b in me_bounds.values() if b}
+            if len(me_ids) >= 2:
+                per_persona = {pid: [b] if b else [] for pid, b in me_bounds.items()}
+            else:
+                skipped.append(item)
+                continue
         if not any(per_persona.values()):
             continue
 

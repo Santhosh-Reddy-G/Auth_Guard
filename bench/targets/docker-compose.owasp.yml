@@ -3,7 +3,7 @@
 
 services:
   vampi:
-    image: erev0s/vampi:1.1.0
+    image: erev0s/vampi:latest
     ports:
       - "127.0.0.1:5000:5000"
     environment:
@@ -12,7 +12,7 @@ services:
     profiles: ["owasp"]
 
   juiceshop:
-    image: bkimminich/juice-shop:v17.1.1
+    image: bkimminich/juice-shop:v20.5.0
     ports:
       - "127.0.0.1:3001:3000"
     profiles: ["owasp"]

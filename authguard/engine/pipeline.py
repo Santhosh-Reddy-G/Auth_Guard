@@ -50,12 +50,16 @@ class ScanAborted(RuntimeError):
     pass
 
 
-def bind_record(operation: Operation, record: dict[str, Any]) -> dict[str, Any] | None:
+def bind_record(
+    operation: Operation,
+    record: dict[str, Any],
+    id_fields: dict[str, str] | None = None,
+) -> dict[str, Any] | None:
     if not isinstance(record, dict):
         return None
     values: dict[str, str] = {}
     for name in operation.id_params:
-        found = _lookup(record, name)
+        found = _lookup(record, (id_fields or {}).get(name, name))
         if found is None:
             return None
         values[name] = str(found)
@@ -75,7 +79,20 @@ def _lookup(record: dict[str, Any], name: str) -> Any:
     return None
 
 
-def _collection_for(item: Operation, collections: list[Operation]) -> Operation | None:
+def _collection_for(
+    item: Operation,
+    collections: list[Operation],
+    target: Target,
+) -> Operation | None:
+    configured_path = target.seed_collections.get(item.path_template)
+    if configured_path:
+        for operation in collections:
+            if operation.path_template == configured_path:
+                return operation
+        raise ScanAborted(
+            f"Seed collection '{configured_path}' configured for "
+            f"'{item.path_template}' was not discovered."
+        )
     prefix = item.path_template.split("{")[0].rstrip("/")
     for operation in collections:
         if operation.path_template.rstrip("/") == prefix:
@@ -254,7 +271,8 @@ async def run_scan(
         )
         if not owned:
             raise ScanAborted(
-                "Seed captured no owner-specific objects. Check the login recipes and probe path."
+                "Seed captured no owner-specific objects. Check the login recipes, probe path, "
+                "and that each persona has an object in a configured collection."
             )
 
         bus.emit("phase", phase="cross-test", message="Replaying each object with the other personas' sessions")
@@ -377,17 +395,21 @@ async def _seed(
     owned: list[OwnedObject] = []
     skipped: list[Operation] = []
     for item in items:
-        collection = _collection_for(item, collections)
+        collection = _collection_for(item, collections, target)
         per_persona: dict[str, list[dict[str, Any]]] = {}
         for persona in live_personas:
             found: list[dict[str, Any]] = []
             records = lists.get((collection.path_template, persona.id), []) if collection else []
             for record in records:
-                bound = bind_record(item, record)
+                bound = bind_record(item, record, target.seed_id_fields.get(item.path_template))
                 if bound:
                     found.append(bound)
             if not found:
-                bound = bind_record(item, me.get(persona.id) or {})
+                bound = bind_record(
+                    item,
+                    me.get(persona.id) or {},
+                    target.seed_id_fields.get(item.path_template),
+                )
                 if bound:
                     found.append(bound)
             deduped: dict[str, dict[str, Any]] = {}
@@ -398,7 +420,14 @@ async def _seed(
         id_sets = [frozenset(item_["object_id"] for item_ in bounds) for bounds in per_persona.values()]
         nonempty = [ids for ids in id_sets if ids]
         if len(nonempty) >= 2 and len(set(nonempty)) == 1:
-            me_bounds = {p.id: bind_record(item, me.get(p.id) or {}) for p in live_personas}
+            me_bounds = {
+                persona.id: bind_record(
+                    item,
+                    me.get(persona.id) or {},
+                    target.seed_id_fields.get(item.path_template),
+                )
+                for persona in live_personas
+            }
             me_ids = {b["object_id"] for b in me_bounds.values() if b}
             if len(me_ids) >= 2:
                 per_persona = {pid: [b] if b else [] for pid, b in me_bounds.items()}
@@ -488,7 +517,11 @@ async def _create_setup_objects(
         ]
         if not siblings:
             continue
-        bound = bind_record(siblings[0], record)
+        bound = bind_record(
+            siblings[0],
+            record,
+            target.seed_id_fields.get(siblings[0].path_template),
+        )
         if not bound:
             continue
         other = next((obj for obj in owned if obj.persona_id != creator.id), None)

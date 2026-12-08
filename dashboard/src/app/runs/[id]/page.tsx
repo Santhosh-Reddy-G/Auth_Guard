@@ -240,7 +240,7 @@ export default function RunDetailPage() {
                           href={`/runs/${run.id}/findings/${f.id}`}
                           className="text-xs font-medium text-emerald-400 hover:text-emerald-300"
                         >
-                          Alice vs Bob →
+                          Inspect responses →
                         </Link>
                       </td>
                     </tr>

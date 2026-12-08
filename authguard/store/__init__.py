@@ -3,6 +3,7 @@
 from authguard.store.db import (
     BenchmarkRow,
     RunRow,
+    fail_interrupted_runs,
     get_finding,
     get_latest_benchmark,
     get_run,
@@ -16,6 +17,7 @@ from authguard.store.db import (
 __all__ = [
     "BenchmarkRow",
     "RunRow",
+    "fail_interrupted_runs",
     "get_finding",
     "get_latest_benchmark",
     "get_run",

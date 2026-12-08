@@ -68,7 +68,7 @@ targets:
           path: /users/v1/login
           json:
             username: alice
-            password: ${ALICE_PASSWORD}
+            password: ${VAMPI_ALICE_PASSWORD:-alice-pass}
           token_path: auth_token
       - id: bob
         label: Bob
@@ -80,7 +80,7 @@ targets:
           path: /users/v1/login
           json:
             username: bob
-            password: ${BOB_PASSWORD}
+            password: ${VAMPI_BOB_PASSWORD:-bob-pass}
           token_path: auth_token
 
   - name: juiceshop
@@ -93,32 +93,73 @@ targets:
     probe_path: /rest/user/whoami
     identity_field: user.email
     personas:
+      - id: jim
+        label: Jim
+        role: user
+        username: jim@juice-sh.op
+        login:
+          type: bearer
+          method: POST
+          path: /rest/user/login
+          json:
+            email: jim@juice-sh.op
+            password: ${JUICESHOP_JIM_PASSWORD:-ncc-1701}
+          token_path: authentication.token
+          cookie_name: token
+      - id: bender
+        label: Bender
+        role: user
+        username: bender@juice-sh.op
+        login:
+          type: bearer
+          method: POST
+          path: /rest/user/login
+          json:
+            email: bender@juice-sh.op
+            password: ${JUICESHOP_BENDER_PASSWORD:-OhG0dPlease1nsertLiquor!}
+          token_path: authentication.token
+          cookie_name: token
+
+  - name: crapi
+    base_url: ${CRAPI_BASE:-http://crapi-web}
+    owned: true
+    rate_limit_rps: 2
+    request_budget: 200
+    sample_size: 1
+    allow_state_changing: false
+    spec_url: ./bench/targets/crapi-vehicle-openapi.yaml
+    probe_path: /identity/api/v2/user/dashboard
+    identity_field: email
+    seed_collections:
+      /identity/api/v2/vehicle/{vehicleId}/location: /identity/api/v2/vehicle/vehicles
+    seed_id_fields:
+      /identity/api/v2/vehicle/{vehicleId}/location:
+        vehicleId: uuid
+    personas:
       - id: alice
         label: Alice
         role: user
-        username: alice@juice-sh.op
+        username: ${CRAPI_ALICE_EMAIL:-test@example.com}
         login:
           type: bearer
           method: POST
-          path: /rest/user/login
+          path: /identity/api/auth/login
           json:
-            email: alice@juice-sh.op
-            password: ${ALICE_PASSWORD}
-          token_path: authentication.token
-          cookie_name: token
+            email: ${CRAPI_ALICE_EMAIL:-test@example.com}
+            password: ${CRAPI_ALICE_PASSWORD:-Test!123}
+          token_path: token
       - id: bob
         label: Bob
         role: user
-        username: bob@juice-sh.op
+        username: ${CRAPI_BOB_EMAIL:-adam007@example.com}
         login:
           type: bearer
           method: POST
-          path: /rest/user/login
+          path: /identity/api/auth/login
           json:
-            email: bob@juice-sh.op
-            password: ${BOB_PASSWORD}
-          token_path: authentication.token
-          cookie_name: token
+            email: ${CRAPI_BOB_EMAIL:-adam007@example.com}
+            password: ${CRAPI_BOB_PASSWORD:-adam007!123}
+          token_path: token
   #
   # Pre-supplied token escape hatch (OAuth, MFA, bot protection):
   # login:

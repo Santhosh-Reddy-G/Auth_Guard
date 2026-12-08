@@ -66,6 +66,8 @@ class Target(BaseModel):
     allow_state_changing: bool = False
     spec_url: str | None = None
     har_path: str | None = None
+    seed_collections: dict[str, str] = Field(default_factory=dict)
+    seed_id_fields: dict[str, dict[str, str]] = Field(default_factory=dict)
     probe_path: str = "/api/me"
     identity_field: str = "username"
     personas: list[Persona] = Field(default_factory=list)

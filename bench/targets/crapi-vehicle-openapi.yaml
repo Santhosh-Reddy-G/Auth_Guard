@@ -1,0 +1,39 @@
+openapi: 3.0.3
+info:
+  title: OWASP crAPI vehicle ownership test
+  version: "1.0.0"
+  description: Vehicle-route mapping based on the official OWASP crAPI API specification.
+paths:
+  /identity/api/v2/vehicle/vehicles:
+    get:
+      operationId: getVehicles
+      summary: Get the authenticated user's vehicles
+      responses:
+        "200":
+          description: The authenticated user's vehicle list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+  /identity/api/v2/vehicle/{vehicleId}/location:
+    get:
+      operationId: getVehicleLocation
+      summary: Get a vehicle's location
+      parameters:
+        - name: vehicleId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Vehicle location and owner details
+          content:
+            application/json:
+              schema:
+                type: object
+        "404":
+          description: Vehicle not found

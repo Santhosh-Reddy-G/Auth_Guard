@@ -1,6 +1,6 @@
 {
-  "id": "86264ebfa293",
-  "generated_at": "2026-12-06T06:36:36.559555+00:00",
+  "id": "86ed2f3ebd40",
+  "generated_at": "2026-12-08T07:50:52.041677+00:00",
   "targets": [
     {
       "target": "vulnshop",
@@ -50,6 +50,25 @@
         "GET /api/BasketItems/{id}",
         "GET /api/Feedbacks/{id}",
         "GET /rest/basket/{id}"
+      ],
+      "fp_endpoints": []
+    },
+    {
+      "target": "crapi",
+      "run_id": "88cd1a5acf79",
+      "known_bugs": 4,
+      "found": 1,
+      "false_positives": 0,
+      "recall": 0.25,
+      "precision": 1.0,
+      "operations_discovered": 2,
+      "operations_tested": 1,
+      "requests_sent": 20,
+      "duration_s": 9.87,
+      "missed": [
+        "GET /community/api/v2/community/posts/{postId}",
+        "GET /workshop/api/mechanic/mechanic_report",
+        "GET /workshop/api/shop/orders/{order_id}"
       ],
       "fp_endpoints": []
     }

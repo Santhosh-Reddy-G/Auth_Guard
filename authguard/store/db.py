@@ -100,6 +100,32 @@ def save_run(run: RunRecord, *, db_path: str | None = None) -> None:
         session.commit()
 
 
+def fail_interrupted_runs(*, db_path: str | None = None) -> int:
+    engine = init_db(db_path)
+    with Session(engine) as session:
+        rows = session.exec(
+            select(RunRow).where(
+                RunRow.status.in_(["queued", "running"])  # type: ignore[attr-defined]
+            )
+        ).all()
+        if not rows:
+            return 0
+
+        finished_at = utcnow()
+        message = "Scan interrupted because the AuthGuard API stopped before it finished."
+        for row in rows:
+            run = RunRecord.model_validate_json(row.payload_json)
+            run.status = "failed"
+            run.finished_at = finished_at
+            run.error = message
+            row.status = "failed"
+            row.finished_at = finished_at
+            row.summary = message
+            row.payload_json = run.model_dump_json()
+        session.commit()
+        return len(rows)
+
+
 def get_run(run_id: str, *, db_path: str | None = None) -> RunRecord | None:
     engine = init_db(db_path)
     with Session(engine) as session:

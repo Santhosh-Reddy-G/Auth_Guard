@@ -54,8 +54,11 @@ class _LocalVulnShop:
             self._thread.join(timeout=3.0)
 
 
-def load_expected(target_name: str) -> dict[str, Any]:
-    path = Path(__file__).resolve().parent / "expected" / f"{target_name}.yaml"
+def load_expected(target_name: str, root: Path | None = None) -> dict[str, Any]:
+    if root is None:
+        path = Path(__file__).resolve().parent / "expected" / f"{target_name}.yaml"
+    else:
+        path = root / "bench" / "expected" / f"{target_name}.yaml"
     if not path.exists():
         return {"target": target_name, "expected_findings": [], "non_bugs": []}
     return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
@@ -112,10 +115,12 @@ async def run_benchmark(
     target_filter: str = "vulnshop",
     live_url: str | None = None,
     state_changing: bool = True,
+    targets_file: Path | None = None,
 ) -> tuple[dict[str, Any], list[RunRecord]]:
     os.environ.setdefault("ALICE_PASSWORD", "alice-pass")
     os.environ.setdefault("BOB_PASSWORD", "bob-pass")
-    _, targets = load_targets()
+    _, targets = load_targets(targets_file)
+    expected_root = targets_file.resolve().parent if targets_file else None
 
     results: list[dict[str, Any]] = []
     runs: list[RunRecord] = []
@@ -131,7 +136,7 @@ async def run_benchmark(
                 target_cfg.base_url = lab.base_url
                 target_cfg.spec_url = f"{lab.base_url}/openapi.json"
                 run = await _exec_target(target_cfg, state_changing=state_changing)
-        expected = load_expected("vulnshop")
+        expected = load_expected("vulnshop", root=expected_root)
         results.append(score_run(run, expected, state_changing=state_changing))
         runs.append(run)
 
@@ -141,7 +146,7 @@ async def run_benchmark(
             if target_filter == "all" and not _is_reachable(target_cfg.base_url):
                 continue
             run = await _exec_target(target_cfg, state_changing=target_cfg.allow_state_changing)
-            expected = load_expected(name)
+            expected = load_expected(name, root=expected_root)
             results.append(score_run(run, expected, state_changing=target_cfg.allow_state_changing))
             runs.append(run)
 

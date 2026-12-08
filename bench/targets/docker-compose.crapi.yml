@@ -1,0 +1,13 @@
+services:
+  crapi-web:
+    networks:
+      default: {}
+      authguard:
+        aliases:
+          - crapi-web
+
+networks:
+  default: {}
+  authguard:
+    name: authguard-crapi
+    external: true

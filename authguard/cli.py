@@ -188,16 +188,21 @@ def report(
 
 @app.command()
 def bench(
-    target: str = typer.Option("vulnshop", "--target", help="Benchmark target (vulnshop or all)."),
+    target: str = typer.Option(
+        "vulnshop", "--target", help="Benchmark target (vulnshop, vampi, crapi, juiceshop, or all)."
+    ),
     live_url: Optional[str] = typer.Option(None, "--url", help="Optional running lab URL (e.g. http://127.0.0.1:8090)."),
     output: Optional[Path] = typer.Option(Path("bench/scorecard.json"), "--output", "-o"),
     export_demo: bool = typer.Option(False, "--export-demo", help="Also export static demo bundle."),
+    targets_file: Optional[Path] = typer.Option(None, "--targets", help="Path to targets.yaml."),
     db: Optional[str] = typer.Option(None, "--db", help="SQLite database path."),
 ) -> None:
     """Run the AuthGuard benchmark harness and compute Recall, Precision, False Positives, Time."""
     from bench.runner import run_benchmark
 
-    result, runs = asyncio.run(run_benchmark(target_filter=target, live_url=live_url))
+    result, runs = asyncio.run(
+        run_benchmark(target_filter=target, live_url=live_url, targets_file=targets_file)
+    )
     save_benchmark(result["id"], result, db_path=db)
     for r in runs:
         save_run(r, db_path=db)

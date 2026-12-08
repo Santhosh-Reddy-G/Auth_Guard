@@ -4,15 +4,23 @@
 services:
   vampi:
     image: erev0s/vampi:latest
+    restart: unless-stopped
+    entrypoint: ["sh", "-c"]
+    command: ["cd /vampi && export PYTHONPATH=/vampi && python /authguard-vampi-init.py && exec python app.py"]
     ports:
       - "127.0.0.1:5000:5000"
     environment:
       - vulnerable=1
       - tokentime=3600
+      - VAMPI_ALICE_PASSWORD=${VAMPI_ALICE_PASSWORD:-alice-pass}
+      - VAMPI_BOB_PASSWORD=${VAMPI_BOB_PASSWORD:-bob-pass}
+    volumes:
+      - ./bench/targets/init-vampi.py:/authguard-vampi-init.py:ro
     profiles: ["owasp"]
 
   juiceshop:
     image: bkimminich/juice-shop:v20.5.0
+    restart: unless-stopped
     ports:
       - "127.0.0.1:3001:3000"
     profiles: ["owasp"]

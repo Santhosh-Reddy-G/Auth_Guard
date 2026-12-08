@@ -7,8 +7,10 @@ import json
 from pathlib import Path
 
 from authguard.agent.client import AgentClient
+from authguard.config import load_targets
+from authguard.engine.pipeline import _collection_for, bind_record
 from authguard.mapper.har import load_har, templatize
-from authguard.mapper.openapi import operations_from_spec
+from authguard.mapper.openapi import load_openapi, operations_from_spec
 from authguard.models import Operation, Param
 
 
@@ -34,6 +36,34 @@ def test_openapi_mapper_extracts_id_params_and_skips_noise() -> None:
     assert "GET /api/orders/{order_id}" in ids
     assert ids["GET /api/orders/{order_id}"].id_params == ["order_id"]
     assert ids["GET /api/countries"].id_params == []
+
+
+def test_crapi_vehicle_mapping_uses_vehicle_list_uuid(monkeypatch) -> None:
+    monkeypatch.setenv("ALICE_PASSWORD", "vulnshop-alice")
+    monkeypatch.setenv("BOB_PASSWORD", "vulnshop-bob")
+
+    _, targets = load_targets()
+    target = targets["crapi"]
+    operations = operations_from_spec(load_openapi(target.spec_url))
+    collections = [operation for operation in operations if operation.method == "GET" and not operation.id_params]
+    location = next(
+        operation
+        for operation in operations
+        if operation.path_template == "/identity/api/v2/vehicle/{vehicleId}/location"
+    )
+
+    assert location.id_params == ["vehicleId"]
+    assert _collection_for(location, collections, target).path_template == (
+        "/identity/api/v2/vehicle/vehicles"
+    )
+    assert bind_record(
+        location,
+        {"uuid": "1929186d-8b67-4163-a208-de52a41f7301"},
+        target.seed_id_fields[location.path_template],
+    ) == {
+        "object_id": "1929186d-8b67-4163-a208-de52a41f7301",
+        "param_values": {"vehicleId": "1929186d-8b67-4163-a208-de52a41f7301"},
+    }
 
 
 def test_har_templatizer_and_loader(tmp_path: Path) -> None:

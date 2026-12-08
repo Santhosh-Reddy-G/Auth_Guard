@@ -6,12 +6,16 @@ import asyncio
 import hashlib
 import hmac
 import json
+import logging
 import os
 import time
 import uuid
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
+import httpx
 from fastapi import Cookie, Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
@@ -24,6 +28,7 @@ from authguard.models import ATTESTATION_STATEMENT, Attestation, RunRecord, utcn
 from authguard.redact import redact_text
 from authguard.safety import PolicyError
 from authguard.store.db import (
+    fail_interrupted_runs,
     get_finding,
     get_latest_benchmark,
     get_run,
@@ -35,10 +40,22 @@ from authguard.store.db import (
 load_env()
 init_db()
 
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    recovered = fail_interrupted_runs()
+    if recovered:
+        logging.getLogger(__name__).warning(
+            "Marked %d interrupted scan(s) as failed after API restart", recovered
+        )
+    yield
+
+
 app = FastAPI(
     title="AuthGuard API",
     version="0.1.0",
     description="Internal API for the AuthGuard access-control testing dashboard.",
+    lifespan=lifespan,
 )
 
 _DASHBOARD_ORIGIN = os.environ.get("DASHBOARD_ORIGIN", "http://127.0.0.1:3000")
@@ -246,6 +263,16 @@ async def start_scan(
             )
             finished.config_snapshot = public_snapshot(target_cfg)
             save_run(finished)
+        except httpx.HTTPError as exc:
+            initial.status = "failed"
+            initial.finished_at = utcnow()
+            initial.error = f"Target request failed: {exc}"
+            initial.summary = "The target could not be reached during the scan."
+            save_run(initial)
+            bus.emit("failed", message=initial.error)
+            logging.getLogger(__name__).exception(
+                "Scan %s failed while requesting target %s", run_id, target_cfg.name
+            )
         finally:
             await asyncio.sleep(5)
             _ACTIVE_BUSES.pop(run_id, None)
@@ -316,10 +343,16 @@ async def stream_scan(
 @app.get("/bench")
 def get_benchmark() -> dict[str, Any]:
     """Public benchmark scorecard endpoint."""
-    latest = get_latest_benchmark()
-    if latest is not None:
-        return latest
     scorecard_file = Path("bench/scorecard.json")
-    if scorecard_file.exists():
-        return json.loads(scorecard_file.read_text(encoding="utf-8"))
-    return {"id": "none", "generated_at": None, "targets": []}
+    baseline = (
+        json.loads(scorecard_file.read_text(encoding="utf-8"))
+        if scorecard_file.exists()
+        else {"id": "none", "generated_at": None, "targets": []}
+    )
+    latest = get_latest_benchmark()
+    if latest is None:
+        return baseline
+
+    targets = {row["target"]: row for row in baseline.get("targets", [])}
+    targets.update({row["target"]: row for row in latest.get("targets", [])})
+    return {**baseline, **latest, "targets": list(targets.values())}

@@ -4,6 +4,7 @@ services:
       context: .
       dockerfile: Dockerfile
     image: santhosh14146/authguard-engine:latest
+    restart: unless-stopped
     command: uvicorn lab.vulnshop.app:app --host 0.0.0.0 --port 8090
     ports:
       - "127.0.0.1:8090:8090"
@@ -21,18 +22,26 @@ services:
       context: .
       dockerfile: Dockerfile
     image: santhosh14146/authguard-engine:latest
+    restart: unless-stopped
     command: uvicorn api.main:app --host 0.0.0.0 --port 8000
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
       vulnshop:
         condition: service_healthy
+    networks:
+      - default
+      - crapi
     environment:
       - VULNSHOP_BASE=http://vulnshop:8090
       - VAMPI_BASE=http://vampi:5000
       - JUICESHOP_BASE=http://juiceshop:3000
       - ALICE_PASSWORD=${ALICE_PASSWORD:-alice-pass}
       - BOB_PASSWORD=${BOB_PASSWORD:-bob-pass}
+      - VAMPI_ALICE_PASSWORD=${VAMPI_ALICE_PASSWORD:-alice-pass}
+      - VAMPI_BOB_PASSWORD=${VAMPI_BOB_PASSWORD:-bob-pass}
+      - JUICESHOP_JIM_PASSWORD=${JUICESHOP_JIM_PASSWORD:-ncc-1701}
+      - JUICESHOP_BENDER_PASSWORD=${JUICESHOP_BENDER_PASSWORD:-OhG0dPlease1nsertLiquor!}
       - DASHBOARD_PASSWORD=${DASHBOARD_PASSWORD:-changeme}
       - DASHBOARD_SECRET=${DASHBOARD_SECRET:-dev-authguard-dashboard-secret}
       - DASHBOARD_ORIGIN=${DASHBOARD_ORIGIN:-http://127.0.0.1:3000}
@@ -55,6 +64,7 @@ services:
       args:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://127.0.0.1:8000}
     image: santhosh14146/authguard-dashboard:latest
+    restart: unless-stopped
     ports:
       - "127.0.0.1:3000:3000"
     depends_on:
@@ -65,3 +75,8 @@ services:
 
 volumes:
   authguard_data:
+
+networks:
+  crapi:
+    name: authguard-crapi
+    internal: true
